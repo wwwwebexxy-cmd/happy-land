@@ -1,40 +1,52 @@
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
+import {
+  BUSINESS_NAME,
+  BRAND_NAME,
+  MAP_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  STORE_ADDRESS,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from '../../data/siteInfo';
 import './Footer.css';
 
 const Footer = () => (
   <footer className="site-footer">
     <div className="container footer-main">
       <div className="footer-brand">
-        <a className="footer-logo" href="#top" aria-label="E M E R Technical Services home">
+        <a className="footer-logo" href="#home" aria-label={`${BRAND_NAME} home`}>
           <span className="footer-logo-art" aria-hidden="true">
-            <img className="footer-logo-words" src="/assets/emer-logo-transparent.png" alt="" />
-            <img className="footer-logo-symbol" src="/assets/emer-logo-transparent.png" alt="" />
+            <img src="/assets/happy-land-grocery-logo.png" alt="" />
           </span>
         </a>
-        <p>Specialists in Laundry &amp; Commercial Kitchen Engineering.</p>
+        <p>Your neighborhood baqala for groceries, daily essentials, snacks, beverages, and household needs in Abu Dhabi.</p>
       </div>
 
       <nav className="footer-nav" aria-label="Footer navigation">
         <p className="footer-heading">Explore</p>
-        <a href="#about">About us</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div className="footer-contact">
         <p className="footer-heading">Contact</p>
-        <a href="tel:+971585878090"><FaPhoneAlt aria-hidden="true" /> +971 58 587 8090</a>
-        <a href="https://wa.me/971585878090" target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> +971 58 587 8090</a>
-        <a href="mailto:emertechnicalservice@outlook.com"><FaEnvelope aria-hidden="true" /> emertechnicalservice@outlook.com</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Bright%20Vision%20Business%20Center%2C%20Deira%2C%20Dubai" target="_blank" rel="noreferrer">
-          <FaMapMarkerAlt aria-hidden="true" /> Bright Vision Business Center, Deira, Dubai
+        <a href={`tel:${PHONE_TEL}`}><FaPhoneAlt aria-hidden="true" /> {PHONE_DISPLAY}</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <FaWhatsapp aria-hidden="true" /> {WHATSAPP_DISPLAY}
+        </a>
+        <a href={MAP_URL} target="_blank" rel="noopener noreferrer">
+          <FaMapMarkerAlt aria-hidden="true" /> {STORE_ADDRESS}
         </a>
       </div>
     </div>
 
     <div className="container footer-bottom">
-      <p>© {new Date().getFullYear()} E M E R Technical Services. All rights reserved.</p>
-      <a href="#top">Back to top ↑</a>
+      <p>© {new Date().getFullYear()} {BUSINESS_NAME}. All rights reserved.</p>
+      <a href="#home">Back to top ↑</a>
     </div>
   </footer>
 );

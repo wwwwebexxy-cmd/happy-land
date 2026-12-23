@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BUSINESS_NAME } from '../data/siteInfo';
 
 /**
  * Custom hook to manage SEO, AEO, and GEO metadata and schemas.
@@ -57,12 +58,12 @@ export const useSeo = ({ title, description, canonicalUrl, ogType = 'website', o
         updateOgTag('og:description', description);
         updateOgTag('og:url', canonicalUrl);
         updateOgTag('og:type', ogType);
-        updateOgTag('og:site_name', 'E M E R Technical Services');
+        updateOgTag('og:site_name', BUSINESS_NAME);
         updateOgTag('og:locale', 'en_AE');
         if (ogImage) {
             updateOgTag('og:image', ogImage);
             updateOgTag('og:image:type', 'image/png');
-            updateOgTag('og:image:alt', 'E M E R Technical Services');
+            updateOgTag('og:image:alt', 'Happy Land Grocery');
         }
 
         // 5. Update Twitter Card Tags
@@ -82,7 +83,7 @@ export const useSeo = ({ title, description, canonicalUrl, ogType = 'website', o
         updateTwitterTag('twitter:description', description);
         if (ogImage) {
             updateTwitterTag('twitter:image', ogImage);
-            updateTwitterTag('twitter:image:alt', 'E M E R Technical Services');
+            updateTwitterTag('twitter:image:alt', 'Happy Land Grocery');
         }
 
         // 6. Inject JSON-LD Schema Scripts

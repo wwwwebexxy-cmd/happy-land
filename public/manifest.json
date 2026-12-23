@@ -1,15 +1,15 @@
 {
-  "short_name": "E M E R",
-  "name": "E M E R Technical Services",
+  "short_name": "Happy Land",
+  "name": "Happy Land Baqala LLC",
   "icons": [
     {
-      "src": "assets/emer-logo-transparent.png",
+      "src": "assets/happy-land-grocery-logo.png",
       "sizes": "any",
       "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0b1a46",
+  "theme_color": "#1b5c36",
   "background_color": "#ffffff"
 }

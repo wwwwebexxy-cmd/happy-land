@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  --navy: #0b1a46;
-  --navy-deep: #071333;
-  --blue-dark: #0878a8;
-  --cyan: #0a9ed8;
-  --cyan-bright: #5dc2ea;
-  --ink: #111d3a;
-  --muted: #5e6e84;
-  --line: #d7e2ed;
-  --surface: #f2f7fb;
+  --navy: #1b5c36;
+  --navy-deep: #103b28;
+  --blue-dark: #1c8044;
+  --cyan: #2f984e;
+  --cyan-bright: #b5cd3c;
+  --accent-red: #e5323e;
+  --ink: #14281c;
+  --muted: #5d6d5f;
+  --line: #d9e5d9;
+  --surface: #f3f8f2;
   --white: #ffffff;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -81,7 +82,7 @@ ul {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(10, 158, 216, 0.6);
+  outline: 3px solid rgba(47, 152, 78, 0.6);
   outline-offset: 3px;
 }
 

@@ -3,6 +3,7 @@ import { FaArrowUp, FaWhatsapp } from 'react-icons/fa';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import HomePage from './pages/HomePage/HomePage';
+import { WHATSAPP_URL } from './data/siteInfo';
 import './App.css';
 
 function FloatingActions() {
@@ -17,7 +18,7 @@ function FloatingActions() {
   }, []);
 
   const scrollToTop = () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
@@ -25,11 +26,11 @@ function FloatingActions() {
     <div className="floating-actions">
       <a
         className="floating-action floating-action-whatsapp"
-        href="https://wa.me/971585878090"
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with E M E R Technical Services on WhatsApp"
-        title="WhatsApp support"
+        aria-label="Contact Happy Land Baqala on WhatsApp"
+        title="WhatsApp Happy Land"
       >
         <FaWhatsapp aria-hidden="true" />
       </a>

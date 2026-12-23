@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import { WHATSAPP_URL } from '../../data/siteInfo';
 import './Navbar.css';
 
 const navItems = [
-  { label: 'Home', href: '#top' },
-  { label: 'About Us', href: '#about' },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Products', href: '#products' },
   { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -23,8 +25,8 @@ const Navbar = () => {
   return (
     <header className="site-nav">
       <div className="nav-inner container">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="E M E R Technical Services home">
-          <img src="/assets/emer-logo-transparent.png" alt="E M E R Technical Services" />
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Happy Land Grocery home">
+          <img src="/assets/happy-land-grocery-logo.png" alt="Happy Land Grocery" />
         </a>
 
         <button
@@ -43,7 +45,15 @@ const Navbar = () => {
               <a href={item.href} key={item.href} onClick={closeMenu}>{item.label}</a>
             ))}
           </nav>
-          <a className="nav-quote" href="#contact" onClick={closeMenu}>Get a Quote</a>
+          <a
+            className="nav-quote"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+          >
+            WhatsApp Us
+          </a>
         </div>
       </div>
     </header>

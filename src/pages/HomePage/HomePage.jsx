@@ -2,126 +2,173 @@ import { useEffect, useRef, useState } from 'react';
 import {
   FaArrowRight,
   FaCheck,
-  FaCogs,
-  FaEnvelope,
+  FaClock,
+  FaLeaf,
   FaMapMarkerAlt,
   FaPhoneAlt,
+  FaRecycle,
+  FaShieldAlt,
+  FaShoppingBasket,
+  FaStore,
+  FaTruck,
   FaWhatsapp,
-  FaWrench,
-  FaTools,
 } from 'react-icons/fa';
+import {
+  MAP_EMBED_URL,
+  MAP_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  STORE_ADDRESS,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from '../../data/siteInfo';
 import useSeo from '../../hooks/useSeo';
-import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TITLE } from '../../seo/siteSeo';
+import { DEFAULT_CANONICAL_URL, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TITLE } from '../../seo/siteSeo';
 import './HomePage.css';
 
-const WHATSAPP_URL = 'https://wa.me/971585878090?text=Hello%20E%20M%20E%20R%20Technical%20Services%2C%20I%20would%20like%20to%20request%20a%20quote.';
-const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Bright%20Vision%20Business%20Center%2C%20Deira%2C%20Dubai';
-const MAP_EMBED_URL = 'https://www.google.com/maps?q=Bright%20Vision%20Business%20Center%2C%20Deira%2C%20Dubai&output=embed';
+const clientPhotos = {
+  storefront: '/assets/happy-land-shop%20(1).jpeg',
+  freshProduce: '/assets/happy-land-shop%20(2).jpeg',
+  storeAisle: '/assets/happy-land-shop%20(3).jpeg',
+  beverages: '/assets/happy-land-shop%20(4).jpeg',
+  snackAisle: '/assets/happy-land-shop%20(5).jpeg',
+  snackDisplay: '/assets/happy-land-shop%20(6).jpeg',
+  bakeryAndPantry: '/assets/happy-land-shop%20(7).jpeg',
+};
 
-const engineeringAreas = [
+const featuredAreas = [
   {
-    id: 'laundry-details',
+    id: 'featured-groceries',
+    target: 'product-groceries',
     number: '01',
-    title: 'Laundry Engineering',
-    description: 'Installation, servicing and repair for industrial laundry equipment and control systems.',
-    image: '/assets/emer-laundry-engineering.png',
-    alt: 'Industrial washer extractors in a modern laundry facility',
-    linkLabel: 'Explore laundry services',
+    title: 'Groceries & fresh produce',
+    description: 'Pantry staples, dairy, fresh produce, and packaged foods for everyday shopping.',
+    image: clientPhotos.freshProduce,
+    alt: 'Fresh fruit, vegetables, eggs, and dairy at Happy Land Baqala',
+    linkLabel: 'Explore grocery categories',
   },
   {
-    id: 'kitchen-details',
+    id: 'featured-household-essentials',
+    target: 'product-household-essentials',
     number: '02',
-    title: 'Commercial Kitchen Engineering',
-    description: 'Practical engineering support for commercial kitchen equipment, from installation to upgrades.',
-    image: '/assets/emer-commercial-kitchen.png',
-    alt: 'Stainless steel commercial kitchen with professional cooking equipment',
-    linkLabel: 'Explore kitchen services',
+    title: 'Household essentials',
+    description: 'Everyday cleaning, personal care, and baby essentials for your home.',
+    image: clientPhotos.storeAisle,
+    alt: 'Household and grocery products on shelves inside Happy Land Baqala',
+    linkLabel: 'Explore household essentials',
   },
 ];
 
 const heroSlides = [
   {
-    laundry: '/assets/emer-laundry-engineering.png',
-    laundryAlt: 'Industrial washers in a commercial laundry facility',
-    kitchen: '/assets/emer-commercial-kitchen.png',
-    kitchenAlt: 'Professional equipment in a commercial kitchen',
-    caption: 'Laundry & commercial kitchen engineering',
+    left: clientPhotos.storefront,
+    leftAlt: 'Happy Land Baqala storefront at night',
+    right: clientPhotos.snackDisplay,
+    rightAlt: 'Packaged snacks displayed inside Happy Land Baqala',
+    caption: 'Welcome to Happy Land Baqala',
   },
   {
-    laundry: '/assets/emer-service-installation.jpg',
-    laundryAlt: 'Technicians installing an industrial laundry washer',
-    kitchen: '/assets/emer-service-maintenance.jpg',
-    kitchenAlt: 'Technician servicing commercial kitchen equipment',
-    caption: 'Installation & preventive maintenance',
+    left: clientPhotos.snackAisle,
+    leftAlt: 'Aisle of packaged snacks and groceries at Happy Land Baqala',
+    right: clientPhotos.beverages,
+    rightAlt: 'Cold drinks and grocery products on display at Happy Land Baqala',
+    caption: 'Snacks, drinks & daily essentials',
   },
 ];
 
 const supportStages = [
   {
     number: '01',
-    icon: <FaTools aria-hidden="true" />,
-    title: 'Installation & commissioning',
-    text: 'Set up industrial laundry and commercial kitchen equipment.',
+    icon: <FaStore aria-hidden="true" />,
+    title: 'A neighborhood store',
+    text: 'A convenient local baqala serving residents and visitors in Abu Dhabi.',
   },
   {
     number: '02',
     icon: <FaCheck aria-hidden="true" />,
-    title: 'AMC & preventive maintenance',
-    text: 'Planned maintenance support for the equipment your operation relies on.',
+    title: 'Carefully selected products',
+    text: 'Groceries and daily essentials chosen with quality and freshness in mind.',
   },
   {
     number: '03',
-    icon: <FaWrench aria-hidden="true" />,
-    title: 'Breakdown repairs & upgrades',
-    text: 'Repairs, equipment upgrades and spare parts support.',
+    icon: <FaWhatsapp aria-hidden="true" />,
+    title: 'Personal service',
+    text: 'Our friendly team is ready to help with product enquiries and WhatsApp orders.',
   },
 ];
 
 const serviceTypes = [
   {
-    icon: <FaTools aria-hidden="true" />,
-    title: 'Installation & commissioning',
-    text: 'Equipment installation and commissioning support.',
-    image: '/assets/emer-service-installation.jpg',
-    alt: 'Technicians commissioning an industrial laundry washer extractor',
+    icon: <FaStore aria-hidden="true" />,
+    title: 'In-store shopping',
+    text: 'Visit Happy Land Baqala for groceries, daily essentials, snacks, and household items.',
+    image: clientPhotos.storefront,
+    alt: 'Happy Land Baqala storefront in Abu Dhabi',
   },
   {
-    icon: <FaCheck aria-hidden="true" />,
-    title: 'AMC & preventive maintenance',
-    text: 'Planned maintenance to support dependable equipment operation.',
-    image: '/assets/emer-service-maintenance.jpg',
-    alt: 'Technician carrying out planned maintenance on a commercial dishwasher',
+    icon: <FaWhatsapp aria-hidden="true" />,
+    title: 'WhatsApp orders',
+    text: 'Send an order request or ask our team about products through WhatsApp.',
+    image: clientPhotos.snackAisle,
+    alt: 'Grocery shelves inside Happy Land Baqala',
   },
   {
-    icon: <FaWrench aria-hidden="true" />,
-    title: 'Breakdown repairs',
-    text: 'Service and repair for laundry and commercial kitchen equipment.',
-    image: '/assets/emer-service-repair.jpg',
-    alt: 'Technician diagnosing the control system of an industrial laundry machine',
+    icon: <FaPhoneAlt aria-hidden="true" />,
+    title: 'Call the store',
+    text: 'Call our Abu Dhabi store on 02 666 83 73 for enquiries.',
+    image: clientPhotos.beverages,
+    alt: 'Cold beverages and products on store shelves',
   },
   {
-    icon: <FaCogs aria-hidden="true" />,
-    title: 'Upgrades & spare parts',
-    text: 'Equipment upgrades, laundry parts and technical component repairs.',
-    image: '/assets/emer-service-upgrades.jpg',
-    alt: 'Technician fitting replacement components to commercial laundry equipment',
+    icon: <FaMapMarkerAlt aria-hidden="true" />,
+    title: 'Find our location',
+    text: 'Open our Google Maps directions for the store location in Abu Dhabi.',
+    image: clientPhotos.bakeryAndPantry,
+    alt: 'Packaged foods, snacks, and bakery products at Happy Land Baqala',
   },
 ];
 
-const laundryEquipment = [
-  'Dry cleaning machines',
-  'Washer extractors',
-  'Dryers',
-  'Tunnel washers & dryers',
-  'Flatwork ironers',
-  'Bed sheet & towel folders',
-  'Pressing & marking machines',
-  'PCB, VFD & PLC repair',
-  'Padding replacement',
-  'Motor rewinding',
-  'Boilers & air compressors',
-  'Laundry consumables & consultancy',
+const productCategories = [
+  {
+    id: 'product-groceries',
+    title: 'Groceries',
+    description: 'Staples, dairy, fresh produce, and packaged foods for your everyday shopping needs.',
+    image: clientPhotos.freshProduce,
+    alt: 'Fresh fruit, vegetables, eggs, and dairy at Happy Land Baqala',
+    icon: <FaShoppingBasket aria-hidden="true" />,
+    subcategories: ['Pantry Staples', 'Dairy & Eggs', 'Fresh Produce', 'Packaged Foods'],
+  },
+  {
+    id: 'product-ready-meals',
+    title: 'Ready Meals',
+    description: 'Hot and chilled ready-to-eat meal options, including convenient grab-and-go choices.',
+    image: clientPhotos.bakeryAndPantry,
+    alt: 'Packaged foods and bakery products on the store shelves',
+    icon: <FaCheck aria-hidden="true" />,
+    subcategories: ['Hot Counter', 'Chilled Meals', 'Daily Specials', 'Grab & Go'],
+  },
+  {
+    id: 'product-beverages-snacks',
+    title: 'Beverages & Snacks',
+    description: 'A selection of local and international beverages, snacks, and confectionery.',
+    image: clientPhotos.beverages,
+    alt: 'Cold beverages and snacks available at Happy Land Baqala',
+    icon: <FaWhatsapp aria-hidden="true" />,
+    subcategories: ['Soft Drinks & Juices', 'Hot Beverages', 'Confectionery', 'Savoury Snacks'],
+  },
+  {
+    id: 'product-household-essentials',
+    title: 'Household Essentials',
+    description: 'Everyday household products, cleaning supplies, personal care, and baby essentials.',
+    image: clientPhotos.storeAisle,
+    alt: 'Household and personal care products on shelves at Happy Land Baqala',
+    icon: <FaStore aria-hidden="true" />,
+    subcategories: ['Cleaning Supplies', 'Personal Care', 'Baby Items'],
+  },
 ];
+
+const prefersReducedMotion = () =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 const HomePage = () => {
   const pageRef = useRef(null);
@@ -131,12 +178,13 @@ const HomePage = () => {
   useSeo({
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    canonicalUrl: DEFAULT_CANONICAL_URL,
     ogImage: DEFAULT_OG_IMAGE,
   });
 
   useEffect(() => {
     const page = pageRef.current;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = prefersReducedMotion();
 
     if (!page || reduceMotion || !('IntersectionObserver' in window)) return undefined;
 
@@ -161,7 +209,7 @@ const HomePage = () => {
   }, []);
 
   useEffect(() => {
-    if (heroPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (heroPaused || prefersReducedMotion()) return undefined;
 
     const slideTimer = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
@@ -173,31 +221,30 @@ const HomePage = () => {
   }, [heroPaused]);
 
   return (
-    <div className="emer-page" id="top" ref={pageRef}>
+    <div className="happy-land-page" id="home" ref={pageRef}>
       <section className="hero-section" aria-labelledby="hero-title">
         <div className="hero-copy">
           <div className="hero-copy-inner">
-            <p className="hero-eyebrow"><span /> E M E R Technical Services · Dubai</p>
-            <h1 id="hero-title">Specialists in Laundry &amp; Commercial Kitchen Engineering</h1>
+            <p className="hero-eyebrow"><span /> Happy Land Baqala &middot; Abu Dhabi</p>
+            <h1 id="hero-title">Your Trusted Neighbourhood Grocery Store</h1>
             <p className="hero-description">
-              Specialized engineering services for industrial laundry and commercial kitchen equipment,
-              including installation, maintenance, repairs, and upgrades.
+              Your everyday destination for fresh groceries, daily essentials, snacks, beverages, and household needs in Abu Dhabi.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#services">
-                Explore our services <FaArrowRight aria-hidden="true" />
+              <a className="button button-primary" href="#products">
+                Explore our products <FaArrowRight aria-hidden="true" />
               </a>
               <a className="button button-outline" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <FaWhatsapp aria-hidden="true" /> WhatsApp support
               </a>
             </div>
-            <p className="hero-location"><FaMapMarkerAlt aria-hidden="true" /> Deira, Dubai, UAE</p>
+            <p className="hero-location"><FaMapMarkerAlt aria-hidden="true" /> Abu Dhabi, UAE</p>
           </div>
         </div>
 
         <div
           className="hero-visual"
-          aria-label="Laundry and commercial kitchen equipment"
+          aria-label="Groceries and everyday essentials at Happy Land Baqala"
           onMouseEnter={() => setHeroPaused(true)}
           onMouseLeave={() => setHeroPaused(false)}
           onFocusCapture={() => setHeroPaused(true)}
@@ -209,11 +256,11 @@ const HomePage = () => {
             {heroSlides.map((slide, index) => (
               <img
                 className={`hero-slide-image${index === activeHeroSlide ? ' is-active' : ''}`}
-                src={slide.laundry}
-                alt={index === activeHeroSlide ? slide.laundryAlt : ''}
+                src={slide.left}
+                alt={index === activeHeroSlide ? slide.leftAlt : ''}
                 aria-hidden={index !== activeHeroSlide}
                 fetchPriority={index === activeHeroSlide ? 'high' : 'auto'}
-                key={slide.laundry}
+                key={slide.left}
               />
             ))}
           </div>
@@ -221,10 +268,10 @@ const HomePage = () => {
             {heroSlides.map((slide, index) => (
               <img
                 className={`hero-slide-image${index === activeHeroSlide ? ' is-active' : ''}`}
-                src={slide.kitchen}
-                alt={index === activeHeroSlide ? slide.kitchenAlt : ''}
+                src={slide.right}
+                alt={index === activeHeroSlide ? slide.rightAlt : ''}
                 aria-hidden={index !== activeHeroSlide}
-                key={slide.kitchen}
+                key={slide.right}
               />
             ))}
           </div>
@@ -242,37 +289,37 @@ const HomePage = () => {
                   key={slide.caption}
                 />
               ))}
-              <span className="hero-caption-mark">E M E R</span>
+              <span className="hero-caption-mark">Happy Land</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="capability-strip" aria-label="Service capabilities">
+      <section className="capability-strip" aria-label="Product categories">
         <div className="container capability-viewport">
           <div className="capability-track">
             <div className="capability-group">
-              <span>Installation &amp; Commissioning</span>
-              <span>AMC &amp; Preventive Maintenance</span>
-              <span>Breakdown Repairs</span>
-              <span>Spare Parts &amp; Upgrades</span>
+              <span>Groceries &amp; Fresh Produce</span>
+              <span>Ready Meals</span>
+              <span>Beverages &amp; Snacks</span>
+              <span>Household Essentials</span>
             </div>
             <div className="capability-group" aria-hidden="true">
-              <span>Installation &amp; Commissioning</span>
-              <span>AMC &amp; Preventive Maintenance</span>
-              <span>Breakdown Repairs</span>
-              <span>Spare Parts &amp; Upgrades</span>
+              <span>Groceries &amp; Fresh Produce</span>
+              <span>Ready Meals</span>
+              <span>Beverages &amp; Snacks</span>
+              <span>Household Essentials</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="focus-section" aria-label="Our engineering specialties">
+      <section className="focus-section" aria-label="Featured grocery categories">
         <div className="container focus-grid">
-          {engineeringAreas.map((area) => (
+          {featuredAreas.map((area) => (
             <a
               className="focus-card motion-reveal"
-              href={area.id === 'laundry-details' ? '#laundry-details' : '#kitchen-details'}
+              href={`#${area.target}`}
               key={area.id}
             >
               <div className="focus-image">
@@ -294,27 +341,40 @@ const HomePage = () => {
       <section className="about-section section-pad" id="about">
         <div className="container about-grid">
           <div className="section-heading motion-reveal motion-reveal-left">
-            <p className="section-eyebrow">About E M E R</p>
-            <h2>Practical engineering support for essential equipment.</h2>
+            <p className="section-eyebrow">About Happy Land Baqala</p>
+            <h2>Trusted by Generations</h2>
+            <figure className="about-storefront">
+              <img
+                src={clientPhotos.storefront}
+                alt="Happy Land Baqala storefront at night, with its illuminated baqala sign"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
           <div className="about-copy motion-reveal motion-reveal-right">
             <p className="about-lead">
-              E M E R Technical Services provides specialized engineering support for industrial laundry and
-              commercial kitchen equipment in Dubai.
+              Happy Land Baqala LLC is a trusted neighborhood convenience store located in the heart of Abu Dhabi, dedicated to serving the community with fresh groceries, daily essentials, snacks, beverages, and household items.
             </p>
             <p>
-              Our work covers installation and commissioning, AMC and preventive maintenance, breakdown repairs,
-              equipment upgrades, and spare-parts support.
+              Located in Al Nahyan Camp Area, near National School, behind VPS Hospital on Deffence Road in Abu Dhabi, our store offers a convenient and welcoming shopping experience for residents and visitors alike.
             </p>
             <p>
-              We support the laundry systems and kitchen equipment that daily operations depend on. Whether you need
-              planned servicing, a technical repair, or an equipment upgrade, our service scope stays focused on the
-              equipment and requirement you bring to us.
+              Owned by a team of passionate entrepreneurs, Happy Land Baqala LLC is part of a larger network of ventures, including 5 other supermarkets and restaurants across the UAE.
             </p>
-            <ul className="about-highlights" aria-label="E M E R service specialties">
-              <li><FaCheck aria-hidden="true" /> Industrial laundry</li>
-              <li><FaCheck aria-hidden="true" /> Commercial kitchens</li>
-              <li><FaCheck aria-hidden="true" /> Installation to upgrades</li>
+            <p>
+              Our experience ensures that every product we offer is carefully selected for quality and freshness, while our friendly team is always ready to provide personalized service.
+            </p>
+            <p>
+              At Happy Land Baqala, our mission is to make daily life easier for our customers by providing a reliable, high-quality, and convenient shopping experience.
+            </p>
+            <p>
+              We pride ourselves on being a cornerstone of the community, supporting families and residents with care, trust, and dedication.
+            </p>
+            <ul className="about-highlights" aria-label="Happy Land highlights">
+              <li><FaCheck aria-hidden="true" /> <strong>50+</strong> Years in Service in Abu Dhabi, UAE</li>
+              <li><FaCheck aria-hidden="true" /> Fresh groceries &amp; daily essentials</li>
+              <li><FaCheck aria-hidden="true" /> Friendly personal service</li>
             </ul>
             <a className="text-link" href="#contact">Speak with our team <FaArrowRight aria-hidden="true" /></a>
           </div>
@@ -322,35 +382,94 @@ const HomePage = () => {
         <div className="container about-visual-grid">
           <figure className="about-image-card motion-reveal motion-reveal-left">
             <img
-              src="/assets/emer-about-laundry.jpg"
-              alt="Technician checking an industrial washer in a commercial laundry facility"
+              src={clientPhotos.freshProduce}
+              alt="Fresh fruit, vegetables, eggs, and dairy available at Happy Land Baqala"
               loading="lazy"
             />
             <figcaption>
-              <span>Industrial laundry</span>
-              <strong>Engineering for laundry systems</strong>
+              <span>Fresh groceries</span>
+              <strong>Fresh choices for daily needs</strong>
             </figcaption>
           </figure>
           <figure className="about-image-card motion-reveal motion-reveal-right">
             <img
-              src="/assets/emer-about-kitchen.jpg"
-              alt="Stainless commercial ranges, ovens, and extraction equipment in a professional kitchen"
+              src={clientPhotos.snackDisplay}
+              alt="Packaged snacks displayed inside Happy Land Baqala"
               loading="lazy"
             />
             <figcaption>
-              <span>Commercial kitchens</span>
-              <strong>Technical support for kitchen equipment</strong>
+              <span>Snacks &amp; treats</span>
+              <strong>Everyday favorites for the neighborhood</strong>
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="products-section section-pad" id="products">
+        <div className="container">
+          <div className="section-heading section-heading-centered motion-reveal motion-reveal-scale">
+            <p className="section-eyebrow">Our Products</p>
+            <h2>Everyday essentials for your home.</h2>
+            <p>Explore the product categories available at Happy Land Baqala.</p>
+          </div>
+          <div className="service-types-grid product-categories-grid">
+            {productCategories.map((category) => (
+              <article className="service-type-card product-category-card motion-reveal" id={category.id} key={category.id}>
+                <div className="service-type-image">
+                  <img src={category.image} alt={category.alt} loading="lazy" />
+                  <span className="service-type-icon" aria-hidden="true">{category.icon}</span>
+                </div>
+                <div className="service-type-copy">
+                  <h3>{category.title}</h3>
+                  <p>{category.description}</p>
+                  <ul className="product-category-list" aria-label={`${category.title} subcategories`}>
+                    {category.subcategories.map((subcategory) => (
+                      <li key={subcategory}><FaCheck aria-hidden="true" /> {subcategory}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+          <a className="text-link product-whatsapp-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            Ask about products on WhatsApp <FaArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section className="sustainability-section section-pad" aria-labelledby="sustainability-title">
+        <div className="container">
+          <div className="section-heading section-heading-centered motion-reveal motion-reveal-scale">
+            <p className="section-eyebrow">Sustainability &amp; compliance</p>
+            <h2 id="sustainability-title">Run properly, or not worth running</h2>
+            <p>Food retail carries obligations. We treat them as the floor, not the target.</p>
+          </div>
+          <div className="sustainability-grid">
+            <article className="sustainability-card motion-reveal motion-reveal-left">
+              <span className="sustainability-icon" aria-hidden="true"><FaRecycle /></span>
+              <h3>Waste Reduction</h3>
+              <p>Portion control on ready meals and active recycling initiatives across every store.</p>
+            </article>
+            <article className="sustainability-card motion-reveal">
+              <span className="sustainability-icon" aria-hidden="true"><FaLeaf /></span>
+              <h3>Responsible Sourcing</h3>
+              <p>A clear preference for reputable suppliers and compliant food-safety practices.</p>
+            </article>
+            <article className="sustainability-card motion-reveal motion-reveal-right">
+              <span className="sustainability-icon" aria-hidden="true"><FaShieldAlt /></span>
+              <h3>Regulatory Compliance</h3>
+              <p>Full adherence to UAE food safety, labelling, and retail regulations — without exception.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section className="support-journey section-pad" aria-labelledby="support-journey-title">
         <div className="container">
           <div className="section-heading section-heading-centered motion-reveal motion-reveal-scale">
-            <p className="section-eyebrow">A connected service approach</p>
-            <h2 id="support-journey-title">Support through every stage of equipment service.</h2>
-            <p>Installation, planned maintenance, repairs and upgrades for laundry and commercial kitchen equipment.</p>
+            <p className="section-eyebrow">A neighborhood store</p>
+            <h2 id="support-journey-title">Everyday shopping, with a personal touch.</h2>
+            <p>Find daily essentials, carefully selected products, and friendly help from our Abu Dhabi team.</p>
           </div>
           <div className="support-steps">
             {supportStages.map((stage) => (
@@ -368,10 +487,19 @@ const HomePage = () => {
       <section className="services-section section-pad" id="services">
         <div className="container">
           <div className="section-heading section-heading-centered motion-reveal motion-reveal-scale">
-            <p className="section-eyebrow">What we do</p>
-            <h2>Service for every stage of equipment life.</h2>
-            <p>Specialized engineering services for industrial laundry and commercial kitchen equipment.</p>
+            <p className="section-eyebrow">How We Can Help</p>
+            <h2>Helpful ways to shop and get in touch.</h2>
+            <p>Visit the store, call our team, or contact Happy Land Baqala through WhatsApp.</p>
           </div>
+          <aside className="delivery-highlight motion-reveal" aria-labelledby="delivery-highlight-title">
+            <span className="delivery-highlight-icon" aria-hidden="true"><FaTruck /></span>
+            <div className="delivery-highlight-copy">
+              <p className="delivery-highlight-eyebrow">Every order, every hour</p>
+              <h3 id="delivery-highlight-title">24/7 Free Delivery</h3>
+              <p>Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.</p>
+            </div>
+            <span className="delivery-highlight-badge"><FaClock aria-hidden="true" /> 24/7</span>
+          </aside>
           <div className="service-types-grid">
             {serviceTypes.map((service) => (
               <article className="service-type-card motion-reveal" key={service.title}>
@@ -388,25 +516,28 @@ const HomePage = () => {
           </div>
 
           <div className="equipment-grid">
-            <article className="equipment-panel equipment-panel-laundry motion-reveal motion-reveal-left" id="laundry-details">
-              <p className="section-eyebrow">Laundry engineering</p>
-              <h3>Equipment and systems we service</h3>
-              <p className="equipment-intro">Laundry machine service, component repairs, parts and technical consultancy.</p>
+            <article className="equipment-panel equipment-panel-laundry motion-reveal motion-reveal-left">
+              <p className="section-eyebrow">Visit Us</p>
+              <h3>Your neighborhood baqala in Abu Dhabi</h3>
+              <p className="equipment-intro">Happy Land Baqala welcomes residents and visitors looking for groceries and everyday essentials.</p>
               <ul className="equipment-list">
-                {laundryEquipment.map((item) => <li key={item}><FaCheck aria-hidden="true" /> {item}</li>)}
+                <li><FaCheck aria-hidden="true" /> Groceries and pantry staples</li>
+                <li><FaCheck aria-hidden="true" /> Fresh produce, dairy, and eggs</li>
+                <li><FaCheck aria-hidden="true" /> Ready meals and grab-and-go choices</li>
+                <li><FaCheck aria-hidden="true" /> Beverages, snacks, and household items</li>
               </ul>
             </article>
-            <article className="equipment-panel equipment-panel-kitchen motion-reveal motion-reveal-right" id="kitchen-details">
-              <p className="section-eyebrow">Commercial kitchen engineering</p>
-              <h3>Support for commercial kitchen equipment</h3>
+            <article className="equipment-panel equipment-panel-kitchen motion-reveal motion-reveal-right">
+              <p className="section-eyebrow">Contact Happy Land</p>
+              <h3>Call or WhatsApp our team</h3>
               <p className="equipment-intro">
-                Installation, maintenance, breakdown repairs and equipment upgrades for commercial kitchens.
+                Contact us with product questions or send an order request through WhatsApp.
               </p>
               <ul className="kitchen-service-list">
-                <li><FaCheck aria-hidden="true" /> Installation &amp; commissioning</li>
-                <li><FaCheck aria-hidden="true" /> AMC &amp; preventive maintenance</li>
-                <li><FaCheck aria-hidden="true" /> Breakdown repairs</li>
-                <li><FaCheck aria-hidden="true" /> Equipment upgrades</li>
+                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
+                <li><FaWhatsapp aria-hidden="true" /> <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a></li>
+                <li><FaMapMarkerAlt aria-hidden="true" /> <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Google Maps directions</a></li>
+                <li><FaCheck aria-hidden="true" /> {STORE_ADDRESS}</li>
               </ul>
             </article>
           </div>
@@ -418,11 +549,11 @@ const HomePage = () => {
           <div className="contact-banner motion-reveal">
             <div>
               <p className="section-eyebrow">Get in touch</p>
-              <h2>Need a service visit or a quote?</h2>
-              <p>Contact E M E R Technical Services in Deira, Dubai.</p>
+              <h2>Need help with a product enquiry or order?</h2>
+              <p>Contact Happy Land Baqala in Abu Dhabi through WhatsApp.</p>
             </div>
-            <a className="button button-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              <FaWhatsapp aria-hidden="true" /> Request a quote
+              <a className="button button-light" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <FaWhatsapp aria-hidden="true" /> WhatsApp us
             </a>
           </div>
 
@@ -430,32 +561,27 @@ const HomePage = () => {
             <div className="contact-map motion-reveal">
               <iframe
                 src={MAP_EMBED_URL}
-                title="Map showing Bright Vision Business Center in Deira, Dubai"
+                title="Map showing Happy Land Baqala in Abu Dhabi"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
             </div>
             <div className="contact-details">
-              <a className="contact-detail motion-reveal" href="tel:+971585878090">
+              <a className="contact-detail motion-reveal" href={`tel:${PHONE_TEL}`}>
                 <span className="contact-icon"><FaPhoneAlt aria-hidden="true" /></span>
-                <span className="contact-label">Office</span>
-                <strong>+971 58 587 8090</strong>
+                <span className="contact-label">Phone</span>
+                <strong>{PHONE_DISPLAY}</strong>
               </a>
-              <a className="contact-detail motion-reveal" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <a className="contact-detail motion-reveal" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 <span className="contact-icon"><FaWhatsapp aria-hidden="true" /></span>
-                <span className="contact-label">Mobile &amp; WhatsApp</span>
-                <strong>+971 58 587 8090</strong>
+                <span className="contact-label">WhatsApp</span>
+                <strong>{WHATSAPP_DISPLAY}</strong>
               </a>
-              <a className="contact-detail motion-reveal" href={MAP_URL} target="_blank" rel="noreferrer">
+              <a className="contact-detail contact-detail-location motion-reveal" href={MAP_URL} target="_blank" rel="noreferrer">
                 <span className="contact-icon"><FaMapMarkerAlt aria-hidden="true" /></span>
-                <span className="contact-label">Office location</span>
-                <strong>Bright Vision Business Center, Deira, Dubai</strong>
-              </a>
-              <a className="contact-detail motion-reveal" href="mailto:emertechnicalservice@outlook.com">
-                <span className="contact-icon"><FaEnvelope aria-hidden="true" /></span>
-                <span className="contact-label">Email</span>
-                <strong>emertechnicalservice@outlook.com</strong>
+                <span className="contact-label">Store location</span>
+                <strong>{STORE_ADDRESS}</strong>
               </a>
             </div>
           </div>

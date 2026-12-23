@@ -1,27 +1,33 @@
-# E M E R Technical Services
+# Happy Land Baqala LLC
 
-> E M E R Technical Services provides specialized engineering services for industrial laundry and commercial kitchen equipment in Deira, Dubai.
+Happy Land Baqala LLC is a neighborhood grocery store in Abu Dhabi, UAE, serving residents and visitors with groceries, daily essentials, snacks, beverages, and household items.
+
+## Products
+
+- Groceries: pantry staples, dairy and eggs, fresh produce, packaged foods
+- Ready meals: hot counter, chilled meals, daily specials, grab-and-go
+- Beverages and snacks: soft drinks and juices, hot beverages, confectionery, savoury snacks
+- Household essentials: cleaning supplies, personal care, baby items
 
 ## Services
 
-- Installation and commissioning
-- AMC and preventive maintenance
-- Breakdown repairs
-- Equipment upgrades and spare parts
-- Laundry equipment service and repair
-- Laundry consumables and consultancy
+- Free delivery is available 24/7, with no delivery fee and no minimum basket.
+- Customers can visit the store, call, or send product enquiries and order requests through WhatsApp.
 
-### Laundry equipment
+## Sustainability and compliance
 
-Dry-cleaning machines, washer extractors, dryers, tunnel washers and dryers, flatwork ironers, bed sheet and towel folders, pressing and marking machines, PCB, VFD and PLC repair, padding replacement, motor rewinding, boilers, and air compressors.
+- Portion control on ready meals and active recycling initiatives across every store.
+- Preference for reputable suppliers and compliant food-safety practices.
+- Full adherence to UAE food safety, labelling, and retail regulations, without exception.
 
-### Commercial kitchen equipment
+## About
 
-Installation, maintenance, repairs, and upgrades for commercial kitchen equipment.
+Happy Land Baqala LLC is located in Al Nahyan Camp Area, near National School, behind VPS Hospital on Deffence Road in Abu Dhabi. It is part of a wider network that includes 5 other supermarkets and restaurants across the UAE. The business states 50+ years in service in Abu Dhabi.
 
 ## Contact
 
-- Office: +971 58 587 8090
-- Mobile and WhatsApp: +971 58 587 8090
-- Email: emertechnicalservice@outlook.com
-- Address: Office No. 247, Bright Vision Business Center, Deira, Dubai, United Arab Emirates
+- Phone: 02 666 83 73
+- WhatsApp: 050 822 83 73
+- Location: AL NAHYAN CAMP AREA, Near National School, Behind VPS Hospital, Deffence Road, Abu Dhabi, UAE
+- Google Maps directions: https://www.google.com/maps/dir/?api=1&destination=24.475858688354492%2C54.38092803955078
+- WhatsApp enquiries and order requests: https://wa.me/971508228373
