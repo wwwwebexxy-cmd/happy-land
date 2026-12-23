@@ -55,37 +55,37 @@ const useParallax = (speed = 0.5) => {
 
 const services = [
     {
-        img: '/assets/android-upgrade.png',
+        img: `${process.env.PUBLIC_URL}/assets/android-upgrade.png`,
         icon: <FaMobileAlt />,
         title: 'Android Upgrade',
         desc: 'Upgrade to the latest Android infotainment system with GPS navigation, Apple CarPlay, music streaming, and full touchscreen control.',
     },
     {
-        img: '/assets/camera-360.png',
+        img: `${process.env.PUBLIC_URL}/assets/camera-360.png`,
         icon: <FaCamera />,
         title: '360° Camera Installation',
         desc: "Get a bird's-eye view of your surroundings with our premium 360° surround camera systems for safe parking and maneuvering.",
     },
     {
-        img: '/assets/seat-covers.png',
+        img: `${process.env.PUBLIC_URL}/assets/seat-covers.png`,
         icon: <FaChair />,
         title: 'Premium Seat Covers',
         desc: 'Luxury leather and custom-designed seat covers with diamond stitching, perfect fit, and premium materials that transform your cabin.',
     },
     {
-        img: '/assets/interior-design.png',
+        img: `${process.env.PUBLIC_URL}/assets/interior-design.png`,
         icon: <FaMagic />,
         title: 'Interior Designing',
         desc: 'Complete interior customization — ambient lighting, dashboard upgrades, custom steering wheels, and premium trim installations.',
     },
     {
-        img: '/assets/car-tinting.png',
+        img: `${process.env.PUBLIC_URL}/assets/car-tinting.png`,
         icon: <FaTint />,
         title: 'Premium Car Tinting',
         desc: 'High-quality window tinting with UV protection, heat rejection, and privacy — using top-grade films from leading brands.',
     },
     {
-        img: '/assets/hero-banner.png',
+        img: `${process.env.PUBLIC_URL}/assets/car-tinting.png`,
         icon: <FaGem />,
         title: 'Alloy Wheels & LED Lights',
         desc: 'Upgrade your look with premium alloy wheels and energy-efficient LED lights for enhanced style and visibility on the road.',
@@ -114,7 +114,7 @@ const HomePage = () => {
 
             {/* ========== STATS ========== */}
             <section className="section stats-section" ref={statsRef}>
-                <div className="parallax-bg-layer" style={{ backgroundImage: 'url(/assets/hero-banner.png)', opacity: 0.05 }}></div>
+                <div className="parallax-bg-layer" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/assets/car-tinting.png)`, opacity: 0.05 }}></div>
                 <div className="container">
 
                     <div className="stats-grid">
@@ -162,12 +162,12 @@ const HomePage = () => {
 
             {/* ========== ABOUT ========== */}
             <section className="section about-section" id="about" ref={aboutRef}>
-                <div className="parallax-bg-layer" style={{ backgroundImage: 'url(/assets/interior-design.png)', opacity: 0.03 }}></div>
+                <div className="parallax-bg-layer" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/assets/interior-design.png)`, opacity: 0.03 }}></div>
                 <div className="container">
 
                     <div className="about-content">
                         <div className="about-image reveal">
-                            <img src="/assets/interior-design.png" alt="Carplex workshop interior" />
+                            <img src={`${process.env.PUBLIC_URL}/assets/interior-design.png`} alt="Carplex workshop interior" />
                         </div>
                         <div className="about-text reveal">
                             <h2>Why Choose <span>Carplex?</span></h2>

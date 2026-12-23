@@ -1,0 +1,117 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "happy_land": {
+      "root": ".",
+      "framework": "create-react-app",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "build",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "mui_tutorial": {
+      "root": "mui-tutorial",
+      "framework": "create-react-app",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "build",
+      "routes": [
+        {
+          "src": "^/mui-tutorial/?$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/" }
+          ]
+        },
+        {
+          "src": "^/mui-tutorial/(.*)$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/$1" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "myapp": {
+      "root": "myapp",
+      "framework": "create-react-app",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "build",
+      "routes": [
+        {
+          "src": "^/myapp/?$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/" }
+          ]
+        },
+        {
+          "src": "^/myapp/(.*)$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/$1" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "myapp_mui_tutorial": {
+      "root": "myapp/mui-tutorial",
+      "framework": "create-react-app",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "build",
+      "routes": [
+        {
+          "src": "^/myapp/mui-tutorial/?$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/" }
+          ]
+        },
+        {
+          "src": "^/myapp/mui-tutorial/(.*)$",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/$1" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/myapp/mui-tutorial",
+      "destination": { "service": "myapp_mui_tutorial" }
+    },
+    {
+      "source": "/myapp/mui-tutorial/:path*",
+      "destination": { "service": "myapp_mui_tutorial" }
+    },
+    {
+      "source": "/myapp",
+      "destination": { "service": "myapp" }
+    },
+    {
+      "source": "/myapp/:path*",
+      "destination": { "service": "myapp" }
+    },
+    {
+      "source": "/mui-tutorial",
+      "destination": { "service": "mui_tutorial" }
+    },
+    {
+      "source": "/mui-tutorial/:path*",
+      "destination": { "service": "mui_tutorial" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "happy_land" }
+    }
+  ]
+}

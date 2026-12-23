@@ -26,7 +26,7 @@ const useReveal = () => {
 
 const products = [
     {
-        img: '/assets/android-upgrade.png',
+        img: `${process.env.PUBLIC_URL}/assets/android-upgrade.png`,
         title: ['Android ', 'Infotainment Upgrade'],
         desc: 'Replace your outdated factory head unit with a cutting-edge Android touchscreen system. Enjoy seamless GPS navigation, Apple CarPlay, Android Auto, HD video playback, and Bluetooth connectivity — all from a sleek, modern interface.',
         icon: <FaBolt />,
@@ -42,7 +42,7 @@ const products = [
         ],
     },
     {
-        img: '/assets/camera-360.png',
+        img: `${process.env.PUBLIC_URL}/assets/camera-360.png`,
         title: ['360° ', 'Camera System'],
         desc: "Our surround-view camera system uses four strategically placed cameras to provide a real-time bird's-eye view of your vehicle. Perfect for tight parking spots, busy roads, and eliminating blind spots.",
         icon: <FaShieldAlt />,
@@ -59,7 +59,7 @@ const products = [
         reverse: true,
     },
     {
-        img: '/assets/seat-covers.png',
+        img: `${process.env.PUBLIC_URL}/assets/seat-covers.png`,
         title: ['Premium ', 'Seat Covers'],
         desc: 'Our custom-fit seat covers are crafted from top-grade leather with diamond stitching patterns, available in a range of colors and styles. Each cover is precision-cut for your exact car model, offering a factory-finish look.',
         icon: <FaChair />,
@@ -75,7 +75,7 @@ const products = [
         ],
     },
     {
-        img: '/assets/interior-design.png',
+        img: `${process.env.PUBLIC_URL}/assets/interior-design.png`,
         title: ['Interior ', 'Designing'],
         desc: 'Transform your entire cabin with our bespoke interior design services. From ambient LED lighting and custom dashboard wraps to new steering wheels and premium trim panels — we create an interior that reflects your personality.',
         icon: <FaMagic />,
@@ -92,7 +92,7 @@ const products = [
         reverse: true,
     },
     {
-        img: '/assets/car-tinting.png',
+        img: `${process.env.PUBLIC_URL}/assets/car-tinting.png`,
         title: ['Premium ', 'Car Tinting'],
         desc: 'We use top-grade ceramic and nano-carbon window films from leading international brands. Our expert technicians ensure bubble-free, precision application with guaranteed longevity and compliance with local UAE regulations.',
         icon: <FaTint />,

@@ -10,7 +10,7 @@ const Footer = () => {
                 <div className="footer-top">
                     <div className="footer-brand">
                         <Link to="/" className="logo">
-                            <img src="/assets/carplex-uae.PNG" alt="Carplex" className="footer-logo-img" />
+                            <img src={`${process.env.PUBLIC_URL}/assets/carplex-uae.png`} alt="Carplex" className="footer-logo-img" />
                         </Link>
                         <p>Dubai's trusted premium car accessories provider. Transforming rides since 2014 with quality installations and premium products.</p>
                     </div>
@@ -21,9 +21,9 @@ const Footer = () => {
                             <ul>
                                 <li><Link to="/">Home</Link></li>
                                 <li><Link to="/products">Products</Link></li>
-                                <li><a href="/#services">Services</a></li>
-                                <li><a href="/#about">About Us</a></li>
-                                <li><a href="/#contact">Contact</a></li>
+                                <li><Link to="/#services">Services</Link></li>
+                                <li><Link to="/#about">About Us</Link></li>
+                                <li><Link to="/#contact">Contact</Link></li>
                             </ul>
                         </div>
                         <div className="footer-col">

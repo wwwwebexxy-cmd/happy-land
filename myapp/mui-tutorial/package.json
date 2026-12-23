@@ -1,6 +1,7 @@
 {
   "name": "mui-tutorial",
   "version": "0.1.0",
+  "homepage": "/myapp/mui-tutorial",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.1",

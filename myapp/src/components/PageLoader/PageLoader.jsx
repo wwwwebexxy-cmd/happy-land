@@ -22,7 +22,7 @@ const PageLoader = () => {
       <div className="loader-content">
         <div className="loader-circle"></div>
         <div className="loader-logo-container">
-          <img src="/assets/carplex-uae.png" alt="Carplex" className="loader-logo" />
+          <img src={`${process.env.PUBLIC_URL}/assets/carplex-uae.png`} alt="Carplex" className="loader-logo" />
         </div>
       </div>
     </div>
