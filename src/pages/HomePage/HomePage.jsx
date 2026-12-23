@@ -36,25 +36,35 @@ const clientPhotos = {
   bakeryAndPantry: '/assets/happy-land-shop%20(7).jpeg',
 };
 
+const categoryPhotos = {
+  groceries: '/assets/happy-land-groceries-generated.jpg',
+  household: '/assets/happy-land-household-generated.jpg',
+  readyMeals: '/assets/happy-land-ready-meals-generated.jpg',
+};
+
 const featuredAreas = [
   {
     id: 'featured-groceries',
     target: 'product-groceries',
     number: '01',
-    title: 'Groceries & fresh produce',
-    description: 'Pantry staples, dairy, fresh produce, and packaged foods for everyday shopping.',
-    image: clientPhotos.freshProduce,
-    alt: 'Fresh fruit, vegetables, eggs, and dairy at Happy Land Baqala',
+    eyebrow: 'The daily basket',
+    title: 'Groceries',
+    description: 'Staples, dairy, fresh produce, and packaged foods — the shelf you reach for first, restocked before you notice it is low.',
+    subcategories: ['Pantry staples', 'Dairy & eggs', 'Fresh produce', 'Packaged foods'],
+    image: categoryPhotos.groceries,
+    alt: 'Fresh fruit, vegetables, eggs, and dairy displayed in a neighborhood grocery',
     linkLabel: 'Explore grocery categories',
   },
   {
     id: 'featured-household-essentials',
     target: 'product-household-essentials',
     number: '02',
-    title: 'Household essentials',
-    description: 'Everyday cleaning, personal care, and baby essentials for your home.',
-    image: clientPhotos.storeAisle,
-    alt: 'Household and grocery products on shelves inside Happy Land Baqala',
+    eyebrow: 'Everything else on the list',
+    title: 'Household Essentials',
+    description: 'Cleaning supplies, personal care, and baby items. Tobacco is stocked in full compliance with UAE regulations.',
+    subcategories: ['Cleaning supplies', 'Personal care', 'Baby items', 'Tobacco (regulated)'],
+    image: categoryPhotos.household,
+    alt: 'Cleaning supplies, personal care, and baby care items on grocery shelves',
     linkLabel: 'Explore household essentials',
   },
 ];
@@ -132,9 +142,9 @@ const productCategories = [
   {
     id: 'product-groceries',
     title: 'Groceries',
-    description: 'Staples, dairy, fresh produce, and packaged foods for your everyday shopping needs.',
-    image: clientPhotos.freshProduce,
-    alt: 'Fresh fruit, vegetables, eggs, and dairy at Happy Land Baqala',
+    description: 'Staples, dairy, fresh produce, and packaged foods — the shelf you reach for first, restocked before you notice it is low.',
+    image: categoryPhotos.groceries,
+    alt: 'Fresh fruit, vegetables, eggs, and dairy displayed in a neighborhood grocery',
     icon: <FaShoppingBasket aria-hidden="true" />,
     subcategories: ['Pantry Staples', 'Dairy & Eggs', 'Fresh Produce', 'Packaged Foods'],
   },
@@ -163,7 +173,7 @@ const productCategories = [
     image: clientPhotos.storeAisle,
     alt: 'Household and personal care products on shelves at Happy Land Baqala',
     icon: <FaStore aria-hidden="true" />,
-    subcategories: ['Cleaning Supplies', 'Personal Care', 'Baby Items'],
+    subcategories: ['Cleaning Supplies', 'Personal Care', 'Baby Items', 'Tobacco (regulated)'],
   },
 ];
 
@@ -328,8 +338,12 @@ const HomePage = () => {
               </div>
               <div className="focus-card-content">
                 <div>
+                  <span className="focus-card-eyebrow">{area.eyebrow}</span>
                   <h2>{area.title}</h2>
                   <p>{area.description}</p>
+                  <ul className="focus-card-tags" aria-label={`${area.title} categories`}>
+                    {area.subcategories.map((subcategory) => <li key={subcategory}>{subcategory}</li>)}
+                  </ul>
                 </div>
                 <span className="focus-arrow" aria-label={area.linkLabel}><FaArrowRight aria-hidden="true" /></span>
               </div>
@@ -382,24 +396,38 @@ const HomePage = () => {
         <div className="container about-visual-grid">
           <figure className="about-image-card motion-reveal motion-reveal-left">
             <img
-              src={clientPhotos.freshProduce}
-              alt="Fresh fruit, vegetables, eggs, and dairy available at Happy Land Baqala"
+              src={categoryPhotos.readyMeals}
+              alt="Prepared hot and chilled grab-and-go meals arranged at a grocery counter"
               loading="lazy"
             />
             <figcaption>
-              <span>Fresh groceries</span>
-              <strong>Fresh choices for daily needs</strong>
+              <span>Hot &amp; chilled, grab-and-go</span>
+              <strong>Ready Meals</strong>
+              <p>Hot and chilled grab-and-go options with daily specials, portioned to reduce waste and priced for a weekday lunch.</p>
+              <ul className="about-image-tags" aria-label="Ready meal options">
+                <li>Hot counter</li>
+                <li>Chilled meals</li>
+                <li>Daily specials</li>
+                <li>Grab-and-go</li>
+              </ul>
             </figcaption>
           </figure>
           <figure className="about-image-card motion-reveal motion-reveal-right">
             <img
-              src={clientPhotos.snackDisplay}
-              alt="Packaged snacks displayed inside Happy Land Baqala"
+              src={clientPhotos.beverages}
+              alt="Beverage cooler and packaged grocery products at Happy Land Baqala"
               loading="lazy"
             />
             <figcaption>
-              <span>Snacks &amp; treats</span>
-              <strong>Everyday favorites for the neighborhood</strong>
+              <span>Local and international</span>
+              <strong>Beverages &amp; Snacks</strong>
+              <p>A curated run of local and international products — the familiar names next to the ones worth discovering.</p>
+              <ul className="about-image-tags" aria-label="Beverages and snacks">
+                <li>Soft drinks &amp; juices</li>
+                <li>Hot beverages</li>
+                <li>Confectionery</li>
+                <li>Savoury snacks</li>
+              </ul>
             </figcaption>
           </figure>
         </div>

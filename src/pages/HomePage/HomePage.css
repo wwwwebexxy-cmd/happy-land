@@ -291,15 +291,29 @@
 }
 
 .focus-card-content {
-  min-height: 115px;
+  min-height: 176px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
   padding: 18px 20px 20px;
 }
 
+.focus-card-content > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.focus-card-eyebrow {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .focus-card-content h2 {
+  margin-top: 4px;
   color: var(--navy);
   font-size: 1.37rem;
   letter-spacing: -0.025em;
@@ -313,8 +327,27 @@
   line-height: 1.5;
 }
 
+.focus-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.focus-card-tags li {
+  padding: 4px 8px;
+  border: 1px solid #e0eddf;
+  border-radius: 999px;
+  background: #f2f8f0;
+  color: #355b3c;
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .focus-arrow {
   flex: 0 0 auto;
+  margin-top: 8px;
   display: grid;
   width: 42px;
   height: 42px;
@@ -455,7 +488,7 @@
 .about-image-card {
   position: relative;
   min-width: 0;
-  height: clamp(230px, 28vw, 360px);
+  height: clamp(320px, 29vw, 380px);
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(47, 152, 78, 0.22);
@@ -477,8 +510,8 @@
 
 .about-image-card::after {
   position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(16, 59, 40, 0.78));
+  inset: 8% 0 0;
+  background: linear-gradient(180deg, rgba(16, 59, 40, 0.02), rgba(16, 59, 40, 0.9));
   content: '';
   pointer-events: none;
 }
@@ -486,7 +519,7 @@
 .about-image-card figcaption {
   position: absolute;
   right: 23px;
-  bottom: 21px;
+  bottom: 20px;
   left: 23px;
   z-index: 1;
   display: grid;
@@ -505,6 +538,31 @@
 .about-image-card figcaption strong {
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   line-height: 1.3;
+}
+
+.about-image-card figcaption p {
+  max-width: 570px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.about-image-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.about-image-tags li {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .text-link {
@@ -862,7 +920,6 @@
   }
 
   .focus-card-content {
-    align-items: flex-start;
     padding: 16px;
   }
 
@@ -891,7 +948,7 @@
   }
 
   .about-image-card {
-    height: 255px;
+    height: 350px;
   }
 
   .section-pad {
@@ -974,8 +1031,8 @@
   }
 
   .focus-card-content {
-    min-height: 100px;
-    align-items: center;
+    min-height: 0;
+    align-items: flex-start;
   }
 
   .capability-strip {
