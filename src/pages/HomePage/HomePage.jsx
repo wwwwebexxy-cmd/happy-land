@@ -71,18 +71,14 @@ const featuredAreas = [
 
 const heroSlides = [
   {
-    left: clientPhotos.storefront,
-    leftAlt: 'Happy Land Baqala storefront at night',
-    right: clientPhotos.snackDisplay,
-    rightAlt: 'Packaged snacks displayed inside Happy Land Baqala',
+    image: clientPhotos.storefront,
+    alt: 'Happy Land Baqala storefront at night',
     caption: 'Welcome to Happy Land Baqala',
   },
   {
-    left: clientPhotos.snackAisle,
-    leftAlt: 'Aisle of packaged snacks and groceries at Happy Land Baqala',
-    right: clientPhotos.beverages,
-    rightAlt: 'Cold drinks and grocery products on display at Happy Land Baqala',
-    caption: 'Snacks, drinks & daily essentials',
+    image: '/assets/happy-land-storefront-new.jpeg',
+    alt: 'Happy Land Baqala storefront exterior',
+    caption: 'Visit Happy Land Baqala',
   },
 ];
 
@@ -112,7 +108,7 @@ const serviceTypes = [
     icon: <FaStore aria-hidden="true" />,
     title: 'In-store shopping',
     text: 'Visit Happy Land Baqala for groceries, daily essentials, snacks, and household items.',
-    image: clientPhotos.storefront,
+    image: '/assets/happy-land-storefront-new.jpeg',
     alt: 'Happy Land Baqala storefront in Abu Dhabi',
   },
   {
@@ -262,30 +258,18 @@ const HomePage = () => {
             if (!event.currentTarget.contains(event.relatedTarget)) setHeroPaused(false);
           }}
         >
-          <div className="hero-photo hero-photo-laundry">
+          <div className="hero-photo">
             {heroSlides.map((slide, index) => (
               <img
                 className={`hero-slide-image${index === activeHeroSlide ? ' is-active' : ''}`}
-                src={slide.left}
-                alt={index === activeHeroSlide ? slide.leftAlt : ''}
+                src={slide.image}
+                alt={index === activeHeroSlide ? slide.alt : ''}
                 aria-hidden={index !== activeHeroSlide}
                 fetchPriority={index === activeHeroSlide ? 'high' : 'auto'}
-                key={slide.left}
+                key={slide.image}
               />
             ))}
           </div>
-          <div className="hero-photo hero-photo-kitchen">
-            {heroSlides.map((slide, index) => (
-              <img
-                className={`hero-slide-image${index === activeHeroSlide ? ' is-active' : ''}`}
-                src={slide.right}
-                alt={index === activeHeroSlide ? slide.rightAlt : ''}
-                aria-hidden={index !== activeHeroSlide}
-                key={slide.right}
-              />
-            ))}
-          </div>
-          <span className="hero-divider" aria-hidden="true" />
           <div className="hero-image-caption">
             <span className="hero-caption-copy">{heroSlides[activeHeroSlide].caption}</span>
             <div className="hero-caption-controls" role="group" aria-label="Hero photos">
@@ -520,13 +504,21 @@ const HomePage = () => {
             <p>Visit the store, call our team, or contact Happy Land Baqala through WhatsApp.</p>
           </div>
           <aside className="delivery-highlight motion-reveal" aria-labelledby="delivery-highlight-title">
-            <span className="delivery-highlight-icon" aria-hidden="true"><FaTruck /></span>
-            <div className="delivery-highlight-copy">
-              <p className="delivery-highlight-eyebrow">Every order, every hour</p>
-              <h3 id="delivery-highlight-title">24/7 Free Delivery</h3>
-              <p>Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.</p>
+            <img
+              className="delivery-highlight-image"
+              src="/assets/happy-land-delivery.jpeg"
+              alt="Happy Land Grocery delivery service"
+              loading="lazy"
+            />
+            <div className="delivery-highlight-content">
+              <span className="delivery-highlight-icon" aria-hidden="true"><FaTruck /></span>
+              <div className="delivery-highlight-copy">
+                <p className="delivery-highlight-eyebrow">Every order, every hour</p>
+                <h3 id="delivery-highlight-title">24/7 Free Delivery</h3>
+                <p>Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.</p>
+              </div>
+              <span className="delivery-highlight-badge"><FaClock aria-hidden="true" /> 24/7</span>
             </div>
-            <span className="delivery-highlight-badge"><FaClock aria-hidden="true" /> 24/7</span>
           </aside>
           <div className="service-types-grid">
             {serviceTypes.map((service) => (

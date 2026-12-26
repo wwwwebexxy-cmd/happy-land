@@ -17,7 +17,7 @@ const Footer = () => (
       <div className="footer-brand">
         <a className="footer-logo" href="#home" aria-label={`${BRAND_NAME} home`}>
           <span className="footer-logo-art" aria-hidden="true">
-            <img src="/assets/happy-land-grocery-logo.png" alt="" />
+            <img src="/assets/happy-land-grocery-logo-new.png" alt="" />
           </span>
         </a>
         <p>Your neighborhood baqala for groceries, daily essentials, snacks, beverages, and household needs in Abu Dhabi.</p>

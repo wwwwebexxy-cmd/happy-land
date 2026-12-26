@@ -121,8 +121,7 @@
 
 .hero-visual {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: block;
   min-height: 440px;
   overflow: hidden;
   background: #e1ebe1;
@@ -130,6 +129,8 @@
 
 .hero-photo {
   position: relative;
+  width: 100%;
+  height: 100%;
   min-width: 0;
   min-height: 440px;
   overflow: hidden;
@@ -140,14 +141,7 @@
   height: 100%;
   min-height: 440px;
   object-fit: cover;
-}
-
-.hero-photo-laundry img {
-  object-position: 56% center;
-}
-
-.hero-photo-kitchen img {
-  object-position: 46% center;
+  background: #e1ebe1;
 }
 
 .hero-slide-image {
@@ -155,14 +149,16 @@
   inset: 0;
   min-height: 0 !important;
   opacity: 0;
-  transform: scale(1.025);
-  transition: opacity 1050ms ease, transform 6500ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transition: opacity 1050ms ease;
   z-index: 0;
 }
 
 .hero-slide-image.is-active {
   opacity: 1;
-  transform: scale(1.075);
+  transform: scale(1);
   z-index: 1;
 }
 
@@ -1727,9 +1723,9 @@
 
 .delivery-highlight {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 1.65fr);
   align-items: center;
-  gap: 20px;
+  gap: clamp(22px, 4vw, 48px);
   margin-bottom: 30px;
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid rgba(47, 152, 78, 0.3);
@@ -1737,6 +1733,22 @@
   background: linear-gradient(115deg, #103b28, #286b42);
   box-shadow: 0 16px 40px rgba(27, 92, 54, 0.14);
   color: #fff;
+}
+
+.delivery-highlight-image {
+  display: block;
+  width: 100%;
+  height: 370px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.delivery-highlight-content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
 }
 
 .delivery-highlight-icon {
@@ -1858,6 +1870,17 @@
 
 @media (max-width: 760px) {
   .delivery-highlight {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .delivery-highlight-image {
+    width: min(100%, 320px);
+    height: 400px;
+    justify-self: center;
+  }
+
+  .delivery-highlight-content {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 15px;
   }
@@ -1882,9 +1905,17 @@
 
 @media (max-width: 560px) {
   .delivery-highlight {
-    grid-template-columns: 1fr;
     gap: 14px;
     padding: 21px;
+  }
+
+  .delivery-highlight-image {
+    height: 360px;
+  }
+
+  .delivery-highlight-content {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .delivery-highlight-icon {

@@ -26,7 +26,7 @@ const Navbar = () => {
     <header className="site-nav">
       <div className="nav-inner container">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Happy Land Grocery home">
-          <img src="/assets/happy-land-grocery-logo.png" alt="Happy Land Grocery" />
+          <img src="/assets/happy-land-grocery-logo-new.png" alt="Happy Land Grocery" />
         </a>
 
         <button

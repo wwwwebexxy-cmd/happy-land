@@ -46,7 +46,7 @@ test('uses only local image files that exist in the Happy Land public assets fol
       .filter((source) => source?.startsWith('/assets/'))
   );
 
-  expect(localImageSources.size).toBe(8);
+  expect(localImageSources.size).toBe(11);
   localImageSources.forEach((source) => {
     const assetPath = path.join(process.cwd(), 'public', decodeURIComponent(source.slice(1)));
     expect(fs.existsSync(assetPath)).toBe(true);
