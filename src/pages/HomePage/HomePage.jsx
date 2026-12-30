@@ -269,7 +269,7 @@ const HomePage = () => {
             <h1 id="hero-title">Your Trusted Neighbourhood Grocery Store</h1>
             <div className="hero-actions">
               <a className="button button-primary" href="#products">
-                Order Online <FaArrowRight aria-hidden="true" />
+                Order Now <FaArrowRight aria-hidden="true" />
               </a>
               <a className="button button-outline" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp aria-hidden="true" /> Order on WhatsApp
@@ -308,7 +308,7 @@ const HomePage = () => {
             </p>
             <div className="delivery-promise-actions">
               <a className="button delivery-order-button" href="#products">
-                <FaShoppingBasket aria-hidden="true" /> Order Online
+                <FaShoppingBasket aria-hidden="true" /> Order Now
               </a>
               <a className="button delivery-whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp aria-hidden="true" /> Order on WhatsApp
