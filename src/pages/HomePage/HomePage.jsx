@@ -3,6 +3,7 @@ import {
   FaArrowRight,
   FaCheck,
   FaClock,
+  FaGift,
   FaLeaf,
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -18,8 +19,11 @@ import {
   MAP_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  SECONDARY_WHATSAPP_NUMBER,
+  SECONDARY_PHONE_DISPLAY,
   STORE_ADDRESS,
   WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
   WHATSAPP_URL,
 } from '../../data/siteInfo';
 import useSeo from '../../hooks/useSeo';
@@ -121,7 +125,7 @@ const serviceTypes = [
   {
     icon: <FaPhoneAlt aria-hidden="true" />,
     title: 'Call the store',
-    text: 'Call our Abu Dhabi store on 02 666 83 73 for enquiries.',
+    text: 'Call our Abu Dhabi store for enquiries. Tel: 02-6668373.',
     image: clientPhotos.beverages,
     alt: 'Cold beverages and products on store shelves',
   },
@@ -228,40 +232,25 @@ const HomePage = () => {
 
   return (
     <div className="happy-land-page" id="home" ref={pageRef}>
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <div className="hero-copy-inner">
-            <p className="hero-eyebrow"><span /> Happy Land Baqala &middot; Abu Dhabi</p>
-            <h1 id="hero-title">Your Trusted Neighbourhood Grocery Store</h1>
-            <p className="hero-description">
-              Your everyday destination for fresh groceries, daily essentials, snacks, beverages, and household needs in Abu Dhabi.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#products">
-                Explore our products <FaArrowRight aria-hidden="true" />
-              </a>
-              <a className="button button-outline" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <FaWhatsapp aria-hidden="true" /> WhatsApp support
-              </a>
-            </div>
-            <p className="hero-location"><FaMapMarkerAlt aria-hidden="true" /> Abu Dhabi, UAE</p>
-          </div>
-        </div>
-
+      <section
+        className="hero-section"
+        aria-labelledby="hero-title"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+        onFocusCapture={() => setHeroPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setHeroPaused(false);
+        }}
+      >
         <div
           className="hero-visual"
-          aria-label="Groceries and everyday essentials at Happy Land Baqala"
-          onMouseEnter={() => setHeroPaused(true)}
-          onMouseLeave={() => setHeroPaused(false)}
-          onFocusCapture={() => setHeroPaused(true)}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setHeroPaused(false);
-          }}
+          role="group"
+          aria-label="Happy Land Baqala shop photos"
         >
           <div className="hero-photo">
             {heroSlides.map((slide, index) => (
               <img
-                className={`hero-slide-image${index === activeHeroSlide ? ' is-active' : ''}`}
+                className={`hero-slide-image hero-slide-image-${index + 1}${index === activeHeroSlide ? ' is-active' : ''}`}
                 src={slide.image}
                 alt={index === activeHeroSlide ? slide.alt : ''}
                 aria-hidden={index !== activeHeroSlide}
@@ -270,21 +259,84 @@ const HomePage = () => {
               />
             ))}
           </div>
-          <div className="hero-image-caption">
-            <span className="hero-caption-copy">{heroSlides[activeHeroSlide].caption}</span>
-            <div className="hero-caption-controls" role="group" aria-label="Hero photos">
-              {heroSlides.map((slide, index) => (
-                <button
-                  className={`hero-slide-control${index === activeHeroSlide ? ' is-active' : ''}`}
-                  type="button"
-                  aria-label={`Show photo set ${index + 1}: ${slide.caption}`}
-                  aria-pressed={index === activeHeroSlide}
-                  onClick={() => setActiveHeroSlide(index)}
-                  key={slide.caption}
-                />
-              ))}
-              <span className="hero-caption-mark">Happy Land</span>
+        </div>
+        <div className="hero-copy container">
+          <div className="hero-copy-inner">
+            <p className="hero-eyebrow">
+              <span aria-hidden="true" />
+              HAPPY LAND BAQALA · ABU DHABI
+            </p>
+            <h1 id="hero-title">Your Trusted Neighbourhood Grocery Store</h1>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#products">
+                Order Online <FaArrowRight aria-hidden="true" />
+              </a>
+              <a className="button button-outline" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp aria-hidden="true" /> Order on WhatsApp
+              </a>
             </div>
+          </div>
+        </div>
+        <div className="hero-image-caption">
+          <span className="hero-caption-copy">{heroSlides[activeHeroSlide].caption}</span>
+          <div className="hero-caption-controls" role="group" aria-label="Hero photos">
+            {heroSlides.map((slide, index) => (
+              <button
+                className={`hero-slide-control${index === activeHeroSlide ? ' is-active' : ''}`}
+                type="button"
+                aria-label={`Show photo set ${index + 1}: ${slide.caption}`}
+                aria-pressed={index === activeHeroSlide}
+                onClick={() => setActiveHeroSlide(index)}
+                key={slide.caption}
+              />
+            ))}
+            <span className="hero-caption-mark">Happy Land</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="delivery-promise-section" aria-labelledby="delivery-promise-title">
+        <div className="container delivery-promise-grid">
+          <div className="delivery-promise-copy">
+            <p className="delivery-promise-badge"><FaClock aria-hidden="true" /> Every order, every hour</p>
+            <h2 id="delivery-promise-title">
+              <span>24/7</span>
+              Free Delivery
+            </h2>
+            <p className="delivery-promise-description">
+              Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.
+            </p>
+            <div className="delivery-promise-actions">
+              <a className="button delivery-order-button" href="#products">
+                <FaShoppingBasket aria-hidden="true" /> Order Online
+              </a>
+              <a className="button delivery-whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp aria-hidden="true" /> Order on WhatsApp
+              </a>
+            </div>
+          </div>
+          <div className="delivery-promise-features">
+            <article className="delivery-promise-card">
+              <span className="delivery-promise-icon" aria-hidden="true"><FaGift /></span>
+              <div>
+                <h3>Free, always</h3>
+                <p>No delivery charge and no minimum order value.</p>
+              </div>
+            </article>
+            <article className="delivery-promise-card">
+              <span className="delivery-promise-icon" aria-hidden="true"><FaClock /></span>
+              <div>
+                <h3>24 hours, 7 days</h3>
+                <p>Order at 3 AM on a Sunday — someone is on the round.</p>
+              </div>
+            </article>
+            <article className="delivery-promise-card">
+              <span className="delivery-promise-icon" aria-hidden="true"><FaTruck /></span>
+              <div>
+                <h3>Straight to your door</h3>
+                <p>Across our verified service areas.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -355,7 +407,7 @@ const HomePage = () => {
               Happy Land Baqala LLC is a trusted neighborhood convenience store located in the heart of Abu Dhabi, dedicated to serving the community with fresh groceries, daily essentials, snacks, beverages, and household items.
             </p>
             <p>
-              Located in Al Nahyan Camp Area, near National School, behind VPS Hospital on Deffence Road in Abu Dhabi, our store offers a convenient and welcoming shopping experience for residents and visitors alike.
+              Our store is located at {STORE_ADDRESS}, with a convenient and welcoming shopping experience for residents and visitors alike.
             </p>
             <p>
               Owned by a team of passionate entrepreneurs, Happy Land Baqala LLC is part of a larger network of ventures, including 5 other supermarkets and restaurants across the UAE.
@@ -506,7 +558,7 @@ const HomePage = () => {
           <aside className="delivery-highlight motion-reveal" aria-labelledby="delivery-highlight-title">
             <img
               className="delivery-highlight-image"
-              src="/assets/happy-land-delivery.jpeg"
+              src="/assets/happy-land-delivery-new.jpeg"
               alt="Happy Land Grocery delivery service"
               loading="lazy"
             />
@@ -554,7 +606,7 @@ const HomePage = () => {
                 Contact us with product questions or send an order request through WhatsApp.
               </p>
               <ul className="kitchen-service-list">
-                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
+                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${PHONE_TEL}`}>Tel: {PHONE_DISPLAY}</a></li>
                 <li><FaWhatsapp aria-hidden="true" /> <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a></li>
                 <li><FaMapMarkerAlt aria-hidden="true" /> <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Google Maps directions</a></li>
                 <li><FaCheck aria-hidden="true" /> {STORE_ADDRESS}</li>
@@ -588,16 +640,23 @@ const HomePage = () => {
               />
             </div>
             <div className="contact-details">
-              <a className="contact-detail motion-reveal" href={`tel:${PHONE_TEL}`}>
+              <a className="contact-detail contact-detail-phone motion-reveal" href={`tel:${PHONE_TEL}`} aria-label={`Tel: ${PHONE_DISPLAY}`}>
                 <span className="contact-icon"><FaPhoneAlt aria-hidden="true" /></span>
-                <span className="contact-label">Phone</span>
-                <strong>{PHONE_DISPLAY}</strong>
+                <span className="contact-phone-line">
+                  <span className="contact-label">Tel:</span>{' '}
+                  <strong>{PHONE_DISPLAY}</strong>
+                </span>
               </a>
-              <a className="contact-detail motion-reveal" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <div className="contact-detail contact-detail-whatsapp motion-reveal">
                 <span className="contact-icon"><FaWhatsapp aria-hidden="true" /></span>
-                <span className="contact-label">WhatsApp</span>
-                <strong>{WHATSAPP_DISPLAY}</strong>
-              </a>
+                <span className="contact-label">WhatsApp Us</span>
+                <a className="contact-number-link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Happy Land at ${WHATSAPP_DISPLAY}`}>
+                  <strong>{WHATSAPP_DISPLAY}</strong>
+                </a>
+                <a className="contact-number-link" href={`https://wa.me/${SECONDARY_WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Happy Land at ${SECONDARY_PHONE_DISPLAY}`}>
+                  <strong>{SECONDARY_PHONE_DISPLAY}</strong>
+                </a>
+              </div>
               <a className="contact-detail contact-detail-location motion-reveal" href={MAP_URL} target="_blank" rel="noreferrer">
                 <span className="contact-icon"><FaMapMarkerAlt aria-hidden="true" /></span>
                 <span className="contact-label">Store location</span>

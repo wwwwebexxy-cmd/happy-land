@@ -6,6 +6,51 @@ import HomePage from './pages/HomePage/HomePage';
 import { WHATSAPP_URL } from './data/siteInfo';
 import './App.css';
 
+function LoadingScreen() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    let fallbackTimer;
+    const hideLoader = () => {
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('load', hideLoader);
+      setVisible(false);
+    };
+
+    if (document.readyState === 'complete') {
+      fallbackTimer = window.setTimeout(hideLoader, 160);
+    } else {
+      fallbackTimer = window.setTimeout(hideLoader, 1400);
+      window.addEventListener('load', hideLoader, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('load', hideLoader);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  const loadingImagePath = '/assets/happy-land-loading-scooter.png';
+
+  return (
+    <div className="site-loader" role="status" aria-label="Loading Happy Land Baqala">
+      <div className="site-loader-content">
+        <img className="site-loader-logo" src="/assets/happy-land-grocery-logo-new.png" alt="Happy Land Baqala" />
+        <div className="site-loader-rider">
+          <span className="site-loader-trails" aria-hidden="true" />
+          <img className="site-loader-scooter" src={loadingImagePath} alt="Happy Land scooter delivery rider" />
+        </div>
+        <div className="site-loader-progress" role="progressbar" aria-label="Loading progress">
+          <span className="site-loader-progress-fill" />
+        </div>
+        <p className="site-loader-label">Loading...</p>
+      </div>
+    </div>
+  );
+}
+
 function FloatingActions() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -58,6 +103,7 @@ function App() {
       </main>
       <Footer />
       <FloatingActions />
+      <LoadingScreen />
     </>
   );
 }

@@ -18,7 +18,7 @@
 .brand {
   display: block;
   flex: 0 0 auto;
-  width: 190px;
+  width: 200px;
 }
 
 .brand img {
@@ -139,7 +139,7 @@
   }
 
   .brand {
-    width: 166px;
+    width: 174px;
   }
 
   .brand img {
@@ -205,7 +205,7 @@
   }
 
   .brand {
-    width: 150px;
+    width: 158px;
   }
 
   .brand img {

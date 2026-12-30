@@ -34,7 +34,7 @@ const Footer = () => (
 
       <div className="footer-contact">
         <p className="footer-heading">Contact</p>
-        <a href={`tel:${PHONE_TEL}`}><FaPhoneAlt aria-hidden="true" /> {PHONE_DISPLAY}</a>
+        <a href={`tel:${PHONE_TEL}`}><FaPhoneAlt aria-hidden="true" /> Tel: {PHONE_DISPLAY}</a>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
           <FaWhatsapp aria-hidden="true" /> {WHATSAPP_DISPLAY}
         </a>
