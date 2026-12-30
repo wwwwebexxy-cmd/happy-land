@@ -43,7 +43,6 @@ const clientPhotos = {
 const categoryPhotos = {
   groceries: '/assets/happy-land-groceries-generated.jpg',
   household: '/assets/happy-land-household-generated.jpg',
-  readyMeals: '/assets/happy-land-ready-meals-generated.jpg',
 };
 
 const featuredAreas = [
@@ -147,15 +146,6 @@ const productCategories = [
     alt: 'Fresh fruit, vegetables, eggs, and dairy displayed in a neighborhood grocery',
     icon: <FaShoppingBasket aria-hidden="true" />,
     subcategories: ['Pantry Staples', 'Dairy & Eggs', 'Fresh Produce', 'Packaged Foods'],
-  },
-  {
-    id: 'product-ready-meals',
-    title: 'Ready Meals',
-    description: 'Hot and chilled ready-to-eat meal options, including convenient grab-and-go choices.',
-    image: clientPhotos.bakeryAndPantry,
-    alt: 'Packaged foods and bakery products on the store shelves',
-    icon: <FaCheck aria-hidden="true" />,
-    subcategories: ['Hot Counter', 'Chilled Meals', 'Daily Specials', 'Grab & Go'],
   },
   {
     id: 'product-beverages-snacks',
@@ -430,24 +420,6 @@ const HomePage = () => {
           </div>
         </div>
         <div className="container about-visual-grid">
-          <figure className="about-image-card motion-reveal motion-reveal-left">
-            <img
-              src={categoryPhotos.readyMeals}
-              alt="Prepared hot and chilled grab-and-go meals arranged at a grocery counter"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Hot &amp; chilled, grab-and-go</span>
-              <strong>Ready Meals</strong>
-              <p>Hot and chilled grab-and-go options with daily specials, portioned to reduce waste and priced for a weekday lunch.</p>
-              <ul className="about-image-tags" aria-label="Ready meal options">
-                <li>Hot counter</li>
-                <li>Chilled meals</li>
-                <li>Daily specials</li>
-                <li>Grab-and-go</li>
-              </ul>
-            </figcaption>
-          </figure>
           <figure className="about-image-card motion-reveal motion-reveal-right">
             <img
               src={clientPhotos.beverages}

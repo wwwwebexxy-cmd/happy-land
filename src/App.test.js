@@ -23,7 +23,7 @@ test('renders the Happy Land Baqala landing page', () => {
   expect(screen.getByRole('heading', { level: 3, name: 'Responsible Sourcing' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: 'Regulatory Compliance' })).toBeInTheDocument();
   expect(screen.queryByText(/Your everyday destination for fresh groceries/)).not.toBeInTheDocument();
-  expect(container.querySelector('.hero-actions a[href="#products"]')).toHaveTextContent('Order Online');
+  expect(container.querySelector('.hero-actions a[href="#products"]')).toHaveTextContent('Order Now');
   expect(screen.getByTitle('Map showing Happy Land Baqala in Abu Dhabi')).toHaveAttribute(
     'src',
     expect.stringContaining('AL%20NAHYAN%20CAMP%20AREA%20Behind%20Mobile%20Phone%20Market')
@@ -43,7 +43,10 @@ test('keeps the single-page navigation and customer contact links connected', ()
     })).toHaveAttribute('href', `#${sectionId}`);
   });
 
-  expect(container.querySelectorAll('.product-category-card')).toHaveLength(4);
+  expect(container.querySelectorAll('.product-category-card')).toHaveLength(3);
+  expect(container.querySelector('#product-ready-meals')).not.toBeInTheDocument();
+  expect(container.querySelectorAll('.about-visual-grid .about-image-card')).toHaveLength(1);
+  expect(container.querySelector('.about-visual-grid')).not.toHaveTextContent('Ready Meals');
   const phoneCard = container.querySelector('.contact-details .contact-detail-phone');
   const whatsappCard = container.querySelector('.contact-details .contact-detail-whatsapp');
   const telephoneLinks = container.querySelectorAll('a[href="tel:+97126668373"]');
@@ -76,7 +79,7 @@ test('uses only local image files that exist in the Happy Land public assets fol
       .filter((source) => source?.startsWith('/assets/'))
   );
 
-  expect(localImageSources.size).toBe(12);
+  expect(localImageSources.size).toBe(11);
   localImageSources.forEach((source) => {
     const assetPath = path.join(process.cwd(), 'public', decodeURIComponent(source.slice(1)));
     expect(fs.existsSync(assetPath)).toBe(true);
