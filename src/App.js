@@ -8,25 +8,38 @@ import './App.css';
 
 function LoadingScreen() {
   const [visible, setVisible] = useState(true);
+  const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    let fallbackTimer;
-    const hideLoader = () => {
-      window.clearTimeout(fallbackTimer);
-      window.removeEventListener('load', hideLoader);
-      setVisible(false);
+    let pageReady = document.readyState === 'complete';
+    let minimumDurationElapsed = false;
+    let fadeStarted = false;
+    let fadeTimer;
+
+    const beginFadeOutWhenReady = () => {
+      if (!pageReady || !minimumDurationElapsed || fadeStarted) return;
+
+      fadeStarted = true;
+      setFading(true);
+      fadeTimer = window.setTimeout(() => setVisible(false), 300);
     };
 
-    if (document.readyState === 'complete') {
-      fallbackTimer = window.setTimeout(hideLoader, 160);
-    } else {
-      fallbackTimer = window.setTimeout(hideLoader, 1400);
-      window.addEventListener('load', hideLoader, { once: true });
-    }
+    const handlePageLoad = () => {
+      pageReady = true;
+      beginFadeOutWhenReady();
+    };
+
+    const minimumDurationTimer = window.setTimeout(() => {
+      minimumDurationElapsed = true;
+      beginFadeOutWhenReady();
+    }, 2000);
+
+    if (!pageReady) window.addEventListener('load', handlePageLoad, { once: true });
 
     return () => {
-      window.clearTimeout(fallbackTimer);
-      window.removeEventListener('load', hideLoader);
+      window.clearTimeout(minimumDurationTimer);
+      window.clearTimeout(fadeTimer);
+      window.removeEventListener('load', handlePageLoad);
     };
   }, []);
 
@@ -35,12 +48,18 @@ function LoadingScreen() {
   const loadingImagePath = '/assets/happy-land-loading-scooter.png';
 
   return (
-    <div className="site-loader" role="status" aria-label="Loading Happy Land Baqala">
+    <div className={`site-loader${fading ? ' is-fading' : ''}`} role="status" aria-label="Loading Happy Land Baqala">
       <div className="site-loader-content">
         <img className="site-loader-logo" src="/assets/happy-land-grocery-logo-new.png" alt="Happy Land Baqala" />
         <div className="site-loader-rider">
           <span className="site-loader-trails" aria-hidden="true" />
-          <img className="site-loader-scooter" src={loadingImagePath} alt="Happy Land scooter delivery rider" />
+          <img
+            className="site-loader-scooter"
+            src={loadingImagePath}
+            alt="Happy Land scooter delivery rider"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
         <div className="site-loader-progress" role="progressbar" aria-label="Loading progress">
           <span className="site-loader-progress-fill" />

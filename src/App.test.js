@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { render, screen, within } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { act, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 test('renders the Happy Land Baqala landing page', () => {
@@ -29,6 +30,84 @@ test('renders the Happy Land Baqala landing page', () => {
     expect.stringContaining('AL%20NAHYAN%20CAMP%20AREA%2C%0ABehind%20Mobile%20Phone%20Market%0ADiffence%20Road')
   );
   expect(screen.queryByText('happylandgrocery.com')).not.toBeInTheDocument();
+});
+
+test('keeps the loader visible for 2000ms before fading out when the page is ready', () => {
+  const readyStateDescriptor = Object.getOwnPropertyDescriptor(document, 'readyState');
+  Object.defineProperty(document, 'readyState', { configurable: true, value: 'complete' });
+  jest.useFakeTimers();
+  const { container, unmount } = render(<StrictMode><App /></StrictMode>);
+
+  try {
+    const loader = container.querySelector('.site-loader');
+    expect(loader).toBeInTheDocument();
+
+    act(() => jest.advanceTimersByTime(1999));
+    expect(loader).not.toHaveClass('is-fading');
+
+    act(() => jest.advanceTimersByTime(1));
+    expect(loader).toHaveClass('is-fading');
+    expect(loader).toBeInTheDocument();
+
+    act(() => jest.advanceTimersByTime(300));
+    expect(container.querySelector('.site-loader')).not.toBeInTheDocument();
+  } finally {
+    unmount();
+    jest.clearAllTimers();
+    jest.useRealTimers();
+    if (readyStateDescriptor) {
+      Object.defineProperty(document, 'readyState', readyStateDescriptor);
+    } else {
+      delete document.readyState;
+    }
+  }
+});
+
+test('keeps the loader visible past 2000ms until the window load event', () => {
+  const readyStateDescriptor = Object.getOwnPropertyDescriptor(document, 'readyState');
+  Object.defineProperty(document, 'readyState', { configurable: true, value: 'loading' });
+  jest.useFakeTimers();
+  const { container, unmount } = render(<StrictMode><App /></StrictMode>);
+
+  try {
+    const loader = container.querySelector('.site-loader');
+    act(() => jest.advanceTimersByTime(2200));
+    expect(loader).toBeInTheDocument();
+    expect(loader).not.toHaveClass('is-fading');
+
+    act(() => window.dispatchEvent(new Event('load')));
+    expect(loader).toHaveClass('is-fading');
+    act(() => jest.advanceTimersByTime(300));
+    expect(container.querySelector('.site-loader')).not.toBeInTheDocument();
+  } finally {
+    unmount();
+    jest.clearAllTimers();
+    jest.useRealTimers();
+    if (readyStateDescriptor) {
+      Object.defineProperty(document, 'readyState', readyStateDescriptor);
+    } else {
+      delete document.readyState;
+    }
+  }
+});
+
+test('preloads the existing scooter image used by the loading screen', () => {
+  const documentMarkup = fs.readFileSync(path.join(process.cwd(), 'public', 'index.html'), 'utf8');
+  const { container } = render(<App />);
+  const scooter = container.querySelector('.site-loader-scooter');
+
+  expect(documentMarkup).toMatch(/<link\s+rel="preload"\s+as="image"\s+href="%PUBLIC_URL%\/assets\/happy-land-loading-scooter\.png"\s*\/>/i);
+  expect(scooter).toHaveAttribute('src', '/assets/happy-land-loading-scooter.png');
+  expect(scooter).toHaveAttribute('loading', 'eager');
+  expect(scooter).toHaveAttribute('fetchpriority', 'high');
+});
+
+test('sizes the existing loader scooter responsively on tablet and mobile', () => {
+  const appStyles = fs.readFileSync(path.join(process.cwd(), 'src', 'App.css'), 'utf8');
+
+  expect(appStyles).toMatch(/\.site-loader-scooter\s*\{[^}]*object-fit:\s*contain;/i);
+  expect(appStyles).toMatch(/\.site-loader-rider\s*\{[^}]*place-items:\s*center;/i);
+  expect(appStyles).toMatch(/@media\s*\(max-width:\s*768px\)\s*\{\s*\.site-loader-scooter\s*\{\s*width:\s*min\(240px,\s*calc\(50vw\s*-\s*3px\),\s*calc\(100vw\s*-\s*48px\)\);/i);
 });
 
 test('keeps the single-page navigation and customer contact links connected', () => {
@@ -120,6 +199,38 @@ test('uses the requested colors for every Order Now button', () => {
   expect(homePageStyles).toMatch(/\.delivery-order-button\s*\{[^}]*background:\s*#b5cd3c/i);
   expect(homePageStyles).toMatch(/\.delivery-order-button:hover\s*\{[^}]*background:\s*#96b12f/i);
   expect(homePageStyles).toMatch(/\.hero-actions \.button-primary:active,\s*\.delivery-order-button:active\s*\{[^}]*background:\s*#96b12f/i);
+});
+
+test('uses a responsive 4-2-1 grid for product cards', () => {
+  const homePageStyles = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'HomePage', 'HomePage.css'),
+    'utf8'
+  );
+
+  expect(homePageStyles).toMatch(/\.product-categories-grid\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/i);
+  expect(homePageStyles).toMatch(/@media\s*\(min-width:\s*1400px\)\s*\{\s*\.product-categories-grid\s*\{\s*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/i);
+  expect(homePageStyles).toMatch(/@media\s*\(max-width:\s*767px\)\s*\{\s*\.product-categories-grid\s*\{\s*grid-template-columns:\s*1fr;/i);
+});
+
+test('keeps the hero overlay while filling the responsive image area', () => {
+  const homePageStyles = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'HomePage', 'HomePage.css'),
+    'utf8'
+  );
+
+  const tabletHeroRules = homePageStyles
+    .split(/@media\s*\(max-width:\s*1024px\)/i)[1]
+    .split(/@media\s*\(max-width:\s*900px\)/i)[0];
+
+  expect(homePageStyles).toMatch(/\.hero-section\s*\{[^}]*position:\s*relative;[^}]*overflow:\s*hidden;/i);
+  expect(homePageStyles).toMatch(/\.hero-visual\s*\{[^}]*position:\s*absolute;[^}]*inset:\s*0;/i);
+  expect(homePageStyles).toMatch(/\.hero-copy\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/i);
+  expect(tabletHeroRules).toMatch(/\.hero-section\s*\{[^}]*min-height:\s*75vw;/i);
+  expect(tabletHeroRules).not.toMatch(/flex-direction:\s*column|\.hero-visual\s*\{[^}]*position:\s*relative/i);
+  expect(homePageStyles).toMatch(/@media\s*\(max-width:\s*1024px\)\s*\{[\s\S]*?\.hero-photo img,\s*\.hero-slide-image\s*\{[^}]*object-fit:\s*cover;/i);
+  expect(homePageStyles).toMatch(/@media\s*\(max-width:\s*1024px\)\s*\{[\s\S]*?\.hero-slide-image,\s*\.hero-slide-image\.is-active\s*\{[^}]*transform:\s*none;/i);
+  expect(homePageStyles).toMatch(/@media\s*\(max-width:\s*560px\)\s*\{[\s\S]*?\.hero-actions \.button\s*\{[^}]*min-height:\s*40px;[^}]*white-space:\s*nowrap;/i);
+  expect(homePageStyles).toMatch(/@media\s*\(max-width:\s*560px\)\s*\{[\s\S]*?\.hero-image-caption\s*\{[^}]*min-height:\s*44px;/i);
 });
 
 test('uses only local image files that exist in the Happy Land public assets folder', () => {
