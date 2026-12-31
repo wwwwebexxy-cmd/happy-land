@@ -2307,12 +2307,17 @@
 }
 
 .delivery-order-button {
-  background: #e6ad34;
+  background: #b5cd3c;
   color: var(--navy-deep);
 }
 
 .delivery-order-button:hover {
-  background: #d99d24;
+  background: #96b12f;
+}
+
+.hero-actions .button-primary:active,
+.delivery-order-button:active {
+  background: #96b12f;
 }
 
 .delivery-whatsapp-button {

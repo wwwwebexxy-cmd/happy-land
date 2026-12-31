@@ -101,6 +101,27 @@ test('keeps the single-page navigation and customer contact links connected', ()
   expect(container.querySelector('.delivery-highlight-image')).toHaveAttribute('src', '/assets/happy-land-delivery-new.jpeg');
 });
 
+test('uses the requested colors for every Order Now button', () => {
+  const { container } = render(<App />);
+  const orderNowLinks = Array.from(container.querySelectorAll('a')).filter(
+    (link) => link.textContent.replace(/\s+/g, ' ').trim() === 'Order Now'
+  );
+  const homePageStyles = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'HomePage', 'HomePage.css'),
+    'utf8'
+  );
+
+  expect(orderNowLinks).toHaveLength(3);
+  expect(orderNowLinks.every((link) => link.getAttribute('href') === '#products')).toBe(true);
+  expect(container.querySelector('.hero-actions .button-primary')).toBeInTheDocument();
+  expect(container.querySelectorAll('.delivery-order-button')).toHaveLength(2);
+  expect(homePageStyles).toMatch(/\.hero-actions \.button-primary\s*\{[^}]*background:\s*#b5cd3c/i);
+  expect(homePageStyles).toMatch(/\.hero-actions \.button-primary:hover\s*\{[^}]*background:\s*#96b12f/i);
+  expect(homePageStyles).toMatch(/\.delivery-order-button\s*\{[^}]*background:\s*#b5cd3c/i);
+  expect(homePageStyles).toMatch(/\.delivery-order-button:hover\s*\{[^}]*background:\s*#96b12f/i);
+  expect(homePageStyles).toMatch(/\.hero-actions \.button-primary:active,\s*\.delivery-order-button:active\s*\{[^}]*background:\s*#96b12f/i);
+});
+
 test('uses only local image files that exist in the Happy Land public assets folder', () => {
   const { container } = render(<App />);
   const localImageSources = new Set(
