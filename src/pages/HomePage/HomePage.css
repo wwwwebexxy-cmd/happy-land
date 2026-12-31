@@ -2437,7 +2437,7 @@
 
 @media (max-width: 560px) {
   .hero-copy {
-    padding: clamp(100px, 4vw, 20px) 0 clamp(100px, 14vw, 62px);
+    padding: clamp(0px, 4vw, 20px) 0 clamp(100px, 14vw, 62px);
   }
 
   .hero-copy h1 {
