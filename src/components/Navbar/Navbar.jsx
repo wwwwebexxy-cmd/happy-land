@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FaBars, FaPhoneAlt, FaTimes, FaWhatsapp } from 'react-icons/fa';
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL } from '../../data/siteInfo';
+import { MOBILE_DISPLAY, MOBILE_TEL, WHATSAPP_URL } from '../../data/siteInfo';
 import './Navbar.css';
 
 const navItems = [
@@ -58,12 +58,12 @@ const Navbar = () => {
             </a>
             <a
               className="nav-phone-link"
-              href={`tel:+${WHATSAPP_NUMBER}`}
-              aria-label={`Call or WhatsApp Happy Land at ${WHATSAPP_DISPLAY}`}
+              href={`tel:${MOBILE_TEL}`}
+              aria-label={`Call Happy Land at ${MOBILE_DISPLAY}`}
               onClick={closeMenu}
             >
               <FaPhoneAlt aria-hidden="true" />
-              <span>{WHATSAPP_DISPLAY}</span>
+              <span>{MOBILE_DISPLAY}</span>
             </a>
           </div>
         </div>

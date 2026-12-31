@@ -3,6 +3,8 @@ import {
   BUSINESS_NAME,
   BRAND_NAME,
   MAP_URL,
+  MOBILE_DISPLAY,
+  MOBILE_TEL,
   PHONE_DISPLAY,
   PHONE_TEL,
   STORE_ADDRESS,
@@ -35,11 +37,12 @@ const Footer = () => (
       <div className="footer-contact">
         <p className="footer-heading">Contact</p>
         <a href={`tel:${PHONE_TEL}`}><FaPhoneAlt aria-hidden="true" /> Tel: {PHONE_DISPLAY}</a>
+        <a href={`tel:${MOBILE_TEL}`}><FaPhoneAlt aria-hidden="true" /> Mob: {MOBILE_DISPLAY}</a>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
           <FaWhatsapp aria-hidden="true" /> {WHATSAPP_DISPLAY}
         </a>
         <a href={MAP_URL} target="_blank" rel="noopener noreferrer">
-          <FaMapMarkerAlt aria-hidden="true" /> {STORE_ADDRESS}
+          <FaMapMarkerAlt aria-hidden="true" /> <span className="footer-contact-address">{STORE_ADDRESS}</span>
         </a>
       </div>
     </div>

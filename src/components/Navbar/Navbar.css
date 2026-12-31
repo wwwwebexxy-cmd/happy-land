@@ -99,14 +99,14 @@
 }
 
 .nav-order-link {
-  background: #e6ad34;
+  background: #b5cd3c;
   color: var(--navy-deep);
-  box-shadow: 0 5px 14px rgba(160, 111, 14, 0.16);
+  box-shadow: 0 5px 14px rgba(150, 177, 47, 0.18);
 }
 
 .nav-order-link:hover {
-  background: #d99d24;
-  box-shadow: 0 7px 18px rgba(160, 111, 14, 0.22);
+  background: #96b12f;
+  box-shadow: 0 7px 18px rgba(150, 177, 47, 0.24);
   transform: translateY(-1px);
 }
 

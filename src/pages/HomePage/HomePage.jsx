@@ -17,13 +17,12 @@ import {
 import {
   MAP_EMBED_URL,
   MAP_URL,
+  MOBILE_DISPLAY,
+  MOBILE_TEL,
   PHONE_DISPLAY,
   PHONE_TEL,
-  SECONDARY_WHATSAPP_NUMBER,
-  SECONDARY_PHONE_DISPLAY,
   STORE_ADDRESS,
   WHATSAPP_DISPLAY,
-  WHATSAPP_NUMBER,
   WHATSAPP_URL,
 } from '../../data/siteInfo';
 import useSeo from '../../hooks/useSeo';
@@ -124,9 +123,13 @@ const serviceTypes = [
   {
     icon: <FaPhoneAlt aria-hidden="true" />,
     title: 'Call the store',
-    text: 'Call our Abu Dhabi store for enquiries. Tel: 02-6668373.',
+    text: 'Call our Abu Dhabi store for enquiries by telephone or mobile.',
     image: clientPhotos.beverages,
     alt: 'Cold beverages and products on store shelves',
+    contactLinks: [
+      { href: `tel:${PHONE_TEL}`, label: `Telephone: ${PHONE_DISPLAY}` },
+      { href: `tel:${MOBILE_TEL}`, label: `Mobile: ${MOBILE_DISPLAY}` },
+    ],
   },
   {
     icon: <FaMapMarkerAlt aria-hidden="true" />,
@@ -164,6 +167,16 @@ const productCategories = [
     alt: 'Household and personal care products on shelves at Happy Land Baqala',
     icon: <FaStore aria-hidden="true" />,
     subcategories: ['Cleaning Supplies', 'Personal Care', 'Baby Items', 'Tobacco (regulated)'],
+  },
+  {
+    id: 'product-citi-gate-market',
+    title: 'Citi Gate Market',
+    description: 'Citi Gate Market is a sister concern of Happy Land. Its supplied artwork identifies Citi Gate Mini Market and promotes free delivery.',
+    image: '/assets/WhatsApp%20Image%202026-12-31%20at%205.12.08%20PM%20(1).jpeg',
+    alt: 'Citi Gate Mini Market storefront, logo, and free delivery promotional artwork',
+    icon: <FaStore aria-hidden="true" />,
+    fullArtwork: true,
+    subcategories: ['Citi Gate Mini Market', 'Free delivery'],
   },
 ];
 
@@ -450,10 +463,16 @@ const HomePage = () => {
           </div>
           <div className="service-types-grid product-categories-grid">
             {productCategories.map((category) => (
-              <article className="service-type-card product-category-card motion-reveal" id={category.id} key={category.id}>
-                <div className="service-type-image">
+              <article
+                className={`service-type-card product-category-card motion-reveal${category.fullArtwork ? ' product-category-card-full-artwork' : ''}`}
+                id={category.id}
+                key={category.id}
+              >
+                <div className={`service-type-image${category.fullArtwork ? ' service-type-image-full-artwork' : ''}`}>
                   <img src={category.image} alt={category.alt} loading="lazy" />
-                  <span className="service-type-icon" aria-hidden="true">{category.icon}</span>
+                  {!category.fullArtwork && (
+                    <span className="service-type-icon" aria-hidden="true">{category.icon}</span>
+                  )}
                 </div>
                 <div className="service-type-copy">
                   <h3>{category.title}</h3>
@@ -535,13 +554,46 @@ const HomePage = () => {
               loading="lazy"
             />
             <div className="delivery-highlight-content">
-              <span className="delivery-highlight-icon" aria-hidden="true"><FaTruck /></span>
-              <div className="delivery-highlight-copy">
-                <p className="delivery-highlight-eyebrow">Every order, every hour</p>
-                <h3 id="delivery-highlight-title">24/7 Free Delivery</h3>
-                <p>Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.</p>
+              <div className="delivery-highlight-primary">
+                <span className="delivery-highlight-icon" aria-hidden="true"><FaTruck /></span>
+                <div className="delivery-highlight-copy">
+                  <p className="delivery-highlight-eyebrow">Every order, every hour</p>
+                  <h3 id="delivery-highlight-title">24/7 Free Delivery</h3>
+                  <p>Free delivery to your door, around the clock — no delivery fee and no minimum basket, whatever the hour.</p>
+                </div>
+                <span className="delivery-highlight-badge"><FaClock aria-hidden="true" /> 24/7</span>
               </div>
-              <span className="delivery-highlight-badge"><FaClock aria-hidden="true" /> 24/7</span>
+              <div className="delivery-promise-actions delivery-highlight-actions">
+                <a className="button delivery-order-button" href="#products">
+                  <FaShoppingBasket aria-hidden="true" /> Order Now
+                </a>
+                <a className="button delivery-whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <FaWhatsapp aria-hidden="true" /> Order on WhatsApp
+                </a>
+              </div>
+              <div className="delivery-highlight-features">
+                <article className="delivery-promise-card delivery-highlight-feature">
+                  <span className="delivery-promise-icon" aria-hidden="true"><FaGift /></span>
+                  <div>
+                    <h4>Free, always</h4>
+                    <p>No delivery charge and no minimum order value.</p>
+                  </div>
+                </article>
+                <article className="delivery-promise-card delivery-highlight-feature">
+                  <span className="delivery-promise-icon" aria-hidden="true"><FaClock /></span>
+                  <div>
+                    <h4>24 hours, 7 days</h4>
+                    <p>Order at 3 AM on a Sunday — someone is on the round.</p>
+                  </div>
+                </article>
+                <article className="delivery-promise-card delivery-highlight-feature">
+                  <span className="delivery-promise-icon" aria-hidden="true"><FaTruck /></span>
+                  <div>
+                    <h4>Straight to your door</h4>
+                    <p>Across our verified service areas.</p>
+                  </div>
+                </article>
+              </div>
             </div>
           </aside>
           <div className="service-types-grid">
@@ -554,6 +606,13 @@ const HomePage = () => {
                 <div className="service-type-copy">
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
+                  {service.contactLinks && (
+                    <div className="service-type-contact-links">
+                      {service.contactLinks.map((contact) => (
+                        <a href={contact.href} key={contact.href}>{contact.label}</a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
@@ -578,10 +637,11 @@ const HomePage = () => {
                 Contact us with product questions or send an order request through WhatsApp.
               </p>
               <ul className="kitchen-service-list">
-                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${PHONE_TEL}`}>Tel: {PHONE_DISPLAY}</a></li>
+                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${PHONE_TEL}`}>Telephone: {PHONE_DISPLAY}</a></li>
+                <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${MOBILE_TEL}`}>Mobile: {MOBILE_DISPLAY}</a></li>
                 <li><FaWhatsapp aria-hidden="true" /> <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a></li>
                 <li><FaMapMarkerAlt aria-hidden="true" /> <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Google Maps directions</a></li>
-                <li><FaCheck aria-hidden="true" /> {STORE_ADDRESS}</li>
+                <li><FaCheck aria-hidden="true" /> <span className="kitchen-service-address">{STORE_ADDRESS}</span></li>
               </ul>
             </article>
           </div>
@@ -612,21 +672,27 @@ const HomePage = () => {
               />
             </div>
             <div className="contact-details">
-              <a className="contact-detail contact-detail-phone motion-reveal" href={`tel:${PHONE_TEL}`} aria-label={`Tel: ${PHONE_DISPLAY}`}>
+              <div className="contact-detail contact-detail-phone motion-reveal">
                 <span className="contact-icon"><FaPhoneAlt aria-hidden="true" /></span>
+                <span className="contact-label">Call</span>
                 <span className="contact-phone-line">
-                  <span className="contact-label">Tel:</span>{' '}
-                  <strong>{PHONE_DISPLAY}</strong>
+                  <span className="contact-label">Telephone:{' '}</span>
+                  <a className="contact-number-link" href={`tel:${PHONE_TEL}`} aria-label={`Call Happy Land at ${PHONE_DISPLAY}`}>
+                    <strong>{PHONE_DISPLAY}</strong>
+                  </a>
                 </span>
-              </a>
+                <span className="contact-phone-line contact-phone-line-secondary">
+                  <span className="contact-label">Mobile:{' '}</span>
+                  <a className="contact-number-link" href={`tel:${MOBILE_TEL}`} aria-label={`Call Happy Land mobile at ${MOBILE_DISPLAY}`}>
+                    <strong>{MOBILE_DISPLAY}</strong>
+                  </a>
+                </span>
+              </div>
               <div className="contact-detail contact-detail-whatsapp motion-reveal">
                 <span className="contact-icon"><FaWhatsapp aria-hidden="true" /></span>
-                <span className="contact-label">WhatsApp Us</span>
-                <a className="contact-number-link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Happy Land at ${WHATSAPP_DISPLAY}`}>
+                <span className="contact-label">WhatsApp:{' '}</span>
+                <a className="contact-number-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Happy Land at ${WHATSAPP_DISPLAY}`}>
                   <strong>{WHATSAPP_DISPLAY}</strong>
-                </a>
-                <a className="contact-number-link" href={`https://wa.me/${SECONDARY_WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Happy Land at ${SECONDARY_PHONE_DISPLAY}`}>
-                  <strong>{SECONDARY_PHONE_DISPLAY}</strong>
                 </a>
               </div>
               <a className="contact-detail contact-detail-location motion-reveal" href={MAP_URL} target="_blank" rel="noreferrer">

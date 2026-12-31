@@ -74,6 +74,10 @@
   gap: 10px;
 }
 
+.footer-contact-address {
+  white-space: pre-line;
+}
+
 .footer-contact svg {
   flex: 0 0 auto;
   margin-top: 4px;
