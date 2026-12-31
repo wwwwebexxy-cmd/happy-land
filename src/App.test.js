@@ -3,6 +3,7 @@ import path from 'path';
 import { StrictMode } from 'react';
 import { act, render, screen, within } from '@testing-library/react';
 import App from './App';
+import { MAP_EMBED_URL, MAP_URL } from './data/siteInfo';
 
 test('renders the Happy Land Baqala landing page', () => {
   const { container } = render(<App />);
@@ -27,7 +28,7 @@ test('renders the Happy Land Baqala landing page', () => {
   expect(container.querySelector('.hero-actions a[href="#products"]')).toHaveTextContent('Order Now');
   expect(screen.getByTitle('Map showing Happy Land Baqala in Abu Dhabi')).toHaveAttribute(
     'src',
-    expect.stringContaining('AL%20NAHYAN%20CAMP%20AREA%2C%0ABehind%20Mobile%20Phone%20Market%0ADiffence%20Road')
+    MAP_EMBED_URL
   );
   expect(screen.queryByText('happylandgrocery.com')).not.toBeInTheDocument();
 });
@@ -176,8 +177,28 @@ test('keeps the single-page navigation and customer contact links connected', ()
   expect(screen.getByRole('heading', { level: 4, name: 'Free, always' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 4, name: '24 hours, 7 days' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 4, name: 'Straight to your door' })).toBeInTheDocument();
-  expect(container.querySelector('a[href^="https://www.google.com/maps/dir/"]')).toBeInTheDocument();
+  expect(Array.from(container.querySelectorAll('a[href^="https://www.google.com/maps"]')).some((link) => link.href === MAP_URL)).toBe(true);
   expect(container.querySelector('.delivery-highlight-image')).toHaveAttribute('src', '/assets/happy-land-delivery-new.jpeg');
+});
+
+test('uses the verified coordinates for every map and displayed address link', () => {
+  const { container } = render(<App />);
+  const addressLinks = Array.from(container.querySelectorAll(
+    '.about-address-link, .kitchen-service-address, .contact-detail-location, .footer-contact-address'
+  )).map((element) => element.closest('a'));
+  const mapLinks = Array.from(container.querySelectorAll('a[href^="https://www.google.com/maps"]'));
+
+  expect(MAP_URL).toBe('https://www.google.com/maps?q=24.475858688354492,54.38092803955078&z=17&hl=en');
+  expect(MAP_EMBED_URL).toBe('https://www.google.com/maps?q=24.475858688354492,54.38092803955078&z=17&output=embed');
+  expect(container.querySelector('.contact-map iframe')).toHaveAttribute('src', MAP_EMBED_URL);
+  expect(addressLinks).toHaveLength(4);
+  expect(mapLinks.length).toBeGreaterThanOrEqual(addressLinks.length);
+
+  [...addressLinks, ...mapLinks].forEach((link) => {
+    expect(link).toHaveAttribute('href', MAP_URL);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+  });
 });
 
 test('uses the requested colors for every Order Now button', () => {

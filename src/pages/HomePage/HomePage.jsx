@@ -410,7 +410,7 @@ const HomePage = () => {
               Happy Land Baqala LLC is a trusted neighborhood convenience store located in the heart of Abu Dhabi, dedicated to serving the community with fresh groceries, daily essentials, snacks, beverages, and household items.
             </p>
             <p>
-              Our store is located at {STORE_ADDRESS}, with a convenient and welcoming shopping experience for residents and visitors alike.
+              Our store is located at <a className="about-address-link" href={MAP_URL} target="_blank" rel="noopener noreferrer">{STORE_ADDRESS}</a>, with a convenient and welcoming shopping experience for residents and visitors alike.
             </p>
             <p>
               Owned by a team of passionate entrepreneurs, Happy Land Baqala LLC is part of a larger network of ventures, including 5 other supermarkets and restaurants across the UAE.
@@ -641,7 +641,7 @@ const HomePage = () => {
                 <li><FaPhoneAlt aria-hidden="true" /> <a href={`tel:${MOBILE_TEL}`}>Mobile: {MOBILE_DISPLAY}</a></li>
                 <li><FaWhatsapp aria-hidden="true" /> <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a></li>
                 <li><FaMapMarkerAlt aria-hidden="true" /> <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Google Maps directions</a></li>
-                <li><FaCheck aria-hidden="true" /> <span className="kitchen-service-address">{STORE_ADDRESS}</span></li>
+                <li><FaCheck aria-hidden="true" /> <a className="kitchen-service-address" href={MAP_URL} target="_blank" rel="noopener noreferrer">{STORE_ADDRESS}</a></li>
               </ul>
             </article>
           </div>
@@ -695,7 +695,7 @@ const HomePage = () => {
                   <strong>{WHATSAPP_DISPLAY}</strong>
                 </a>
               </div>
-              <a className="contact-detail contact-detail-location motion-reveal" href={MAP_URL} target="_blank" rel="noreferrer">
+              <a className="contact-detail contact-detail-location motion-reveal" href={MAP_URL} target="_blank" rel="noopener noreferrer">
                 <span className="contact-icon"><FaMapMarkerAlt aria-hidden="true" /></span>
                 <span className="contact-label">Store location</span>
                 <strong>{STORE_ADDRESS}</strong>
